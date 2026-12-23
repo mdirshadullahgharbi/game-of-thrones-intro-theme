@@ -40,6 +40,7 @@ Measured on the original titles (`references/camera-study.md`):
 6. Monuments are tiny on the whole map and fill the picture in the close views.
 7. The camera never stands still, and something is always growing.
 8. Dark, warm, low color, soft dark edges, a thin zone of sharpness, real motion blur.
+9. The place name appears on the map the moment the camera heads for it.
 
 ## Check before handing over
 - `film.py check` lists only planned cuts.
