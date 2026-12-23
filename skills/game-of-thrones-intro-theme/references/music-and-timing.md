@@ -1,0 +1,36 @@
+# Music and timing
+
+No music or recording is part of this skill.
+
+## The beat
+Time in seconds = `first_beat` + `beat_seconds` x beat number. The defaults, 0.415 and 1.0615, were measured on the *Game of Thrones* "Main Title" by Ramin Djawadi (1:46 album version): a low drum every 1.0615 s, last hit at 93.8 s (beat 88), then it rings out. Only these timings are used here. For other music, measure its beat and set `first_beat` and `beat_seconds` in the film's entry in `region.json`:
+```python
+import librosa, numpy as np
+y, sr = librosa.load('music.wav', sr=22050, mono=True)
+low = librosa.onset.onset_strength(y=y, sr=sr, fmax=200)
+hits = librosa.onset.onset_detect(onset_envelope=low, sr=sr, units='time')
+ac = librosa.autocorrelate(low); lag = np.arange(len(ac)) * 512 / sr; ok = (lag > .6) & (lag < 1.6)
+print('beat', lag[ok][ac[ok].argmax()], 's; first hits', hits[:6])
+```
+
+## A film
+```
+"full": {"route": ["a", "b"], "arrive": [13, 22], "stay": [3.4, 4], "title_beat": 32, "frames": 1100}
+```
+- Beats 0 to 8 sphere, 8 to 10 whole map, 10 and 11 the glass, then the dive. The first `arrive` is 13.
+- `arrive`: whole beats. `stay`: beats before pulling away, 3.4 for one cut view, 4.8 to 5 for two.
+- Between leaving and the next arrival: 2.5 to 3 beats for near places, 4 to 5 for far ones.
+- The camera needs about 5 beats to pull out to the whole map: `title_beat` = last `arrive` + `stay` + 5.
+- `frames` = 24 x length in seconds. Leave at least 10 beats after `title_beat`.
+
+## Lengths that worked
+| Length | Places | Why |
+|---|---|---|
+| 105 s | 10 | the whole track |
+| 90 s | up to 10, better 5 to 7 | Instagram's music picker allowed 90 s in our test, December 2026 |
+| 57 s | 4 | YouTube blocks a Short over one minute if it gets a copyright claim ([YouTube Help](https://support.google.com/youtube/answer/15424877)) |
+
+## Posting
+- The show's theme is copyrighted. On Instagram, post the silent film and add the track from Instagram's own music library if your account has it. On YouTube use music you have the rights to. A private copy with sound: `film.py finish <name> --audio yourfile.mp3`.
+- `sideways.mp4` fills a phone. Ask viewers to turn their phone.
+- Put the map credit in the caption, and say it is fan-made.

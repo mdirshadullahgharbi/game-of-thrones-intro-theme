@@ -1,0 +1,6 @@
+// writes names.json: for every frame, where each place is in the picture (film.py puts the names on the map with it)
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+(async()=>{const srv=http.createServer((q,r)=>{const f=path.join(__dirname,'..',decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)){r.writeHead(404);return r.end()}const t={'.js':'text/javascript','.html':'text/html','.json':'application/json'}[path.extname(f)]||'application/octet-stream';r.writeHead(200,{'content-type':t});fs.createReadStream(f).pipe(r)}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();p.on('pageerror',e=>{console.error('page error:',e.message);process.exit(1)});
+await p.goto(`http://localhost:${srv.address().port}/index.html?w=320${process.env.Q||''}`);await p.waitForFunction('window.ready',null,{timeout:240000});
+const o=await p.evaluate(n=>{const a=[];for(let i=0;i<n;i++)a.push(i<230?null:window.LAB(i/24));return a},+process.env.LN);fs.writeFileSync(process.env.LO,JSON.stringify(o));console.log(o.length);await b.close();srv.close()})()

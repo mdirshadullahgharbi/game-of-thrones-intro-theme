@@ -1,0 +1,7 @@
+fonttools
+numpy
+opencv-python-headless
+pillow
+pyarrow
+shapely
+uharfbuzz

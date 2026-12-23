@@ -1,0 +1,53 @@
+---
+name: game-of-thrones-intro-theme
+description: Make a clockwork-map intro film in the style of the Game of Thrones opening titles for any country, state or city. A sphere with orbiting bands, a 3D map from real map data, flights from place to place, and famous monuments that rise piece by piece on gears, ending on the name in big letters. Drawn completely in code with three.js, cut to the beat. Use when someone asks for a Game of Thrones style intro, a map intro film, a "my city as the Game of Thrones intro" reel, or wants to add a new region or monument to one.
+---
+
+# Game of Thrones intro theme
+
+Makes a film of about 40 to 105 seconds: sphere and bands, the whole map, then city after city, each with a monument that builds itself, and the region's name at the end. Unofficial fan style. The film is drawn in code, so it needs no video credits and has no watermark.
+
+Everything about one film is in `engine/regions/<name>/region.json`. `bihar` is a complete ten-place film. `goa` is a small starter with stand-in monuments.
+
+## Before the first film
+Needs Node 18+, Python 3.10+ and ffmpeg. Copy `engine/` to a folder you can write to, then in it:
+```
+npm install && npx playwright install chromium
+pip install -r requirements.txt
+python film.py beat bihar 14 35 62 --width 640
+```
+The last line draws three test pictures into `work/bihar-full/stills`. Look at them before going on.
+
+## Steps
+1. **Agree the places.** Ask for the region and 3 to 10 places. Research which places the official tourism site and the UNESCO list promote, spread them over the map, balance communities and kinds of place, and show the list with numbers. Keep the official outline and avoid disputed borders.
+2. **Set up the region.** Read `references/new-region.md`. Write `region.json`, run `python tools/make_region.py <name>`, look at the flat map it makes, then draw test pictures. Places without a monument yet get a stand-in tower, so the whole film can be watched early.
+3. **Build the monuments.** Read `references/build-a-monument.md`. Collect three or more real photos of each first. Build one, show it, then do the rest.
+4. **Set the timing.** Read `references/music-and-timing.md`. Arrivals and cuts sit on whole beats.
+5. **Show a short test**: the opening and the first two places. Drawing the whole film takes hours, so get a yes first.
+   `python film.py draw <name> --from 0 --to 825`, or a quick draft of everything with `--width 640 --work work/draft`.
+6. **Draw and finish.** `python film.py draw <name>`, then `check`, then `finish`. `finish` makes `video.mp4` (wide) and `sideways.mp4` (the same picture turned to fill a phone).
+7. **Check** the list below, and hand over the files with the map credit line.
+
+If something looks wrong, read `references/lessons.md` first: most mistakes have been made already.
+
+## Rules of the style
+Measured on the original titles (`references/camera-study.md`):
+1. The sphere hangs above the map from the first frame. The camera slides sideways off it and focus passes down to the map. Never lift the sphere away and then show the map.
+2. From the map to the first city, a round glass sweeps past twice; behind it the map is far closer. Never one long zoom from map to monument.
+3. A city: dive straight down, cut to a low view while it rises, a second view if the place deserves it, cut to the finished view, pull out, fly.
+4. Cuts happen only inside a city, on a whole beat, and each close view lasts two beats. A flight is never cut.
+5. One world. Buildings, ground, trees, light and lens blur are drawn together. Do not put video clips or photos into the scene: they bring their own light and look foreign.
+6. Monuments are tiny on the whole map and fill the picture in the close views.
+7. The camera never stands still, and something is always growing.
+8. Dark, warm, low color, soft dark edges, a thin zone of sharpness, real motion blur.
+
+## Check before handing over
+- `film.py check` lists only planned cuts.
+- Every name is right in both scripts, checked against an official source or a native speaker.
+- The outline is the official one, and each monument looks like itself. Say which parts are assumed.
+- Religious places are shown with respect.
+- The credit line from `region.json` is in the caption.
+- Tell the person what they may not use: the show's music, logos, sigils and title font belong to their owners.
+
+## Music
+No music is included. The film is silent and timed to a steady beat. See `references/music-and-timing.md` for matching a track the person has the right to use.

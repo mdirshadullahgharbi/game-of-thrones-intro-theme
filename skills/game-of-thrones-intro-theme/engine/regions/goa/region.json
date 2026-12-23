@@ -1,0 +1,20 @@
+{
+ "name": "Goa",
+ "title": "GOA",
+ "titleLocal": "गोवा",
+ "localFont": "fonts/deva700.ttf",
+ "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
+ "map": {
+  "boundary": "ne:Goa",
+  "sea": true,
+  "scatter": [73.65, 14.88, 74.36, 15.82],
+  "cities": {"Panaji": [73.8278, 15.4909], "Margao": [73.9862, 15.2832]}
+ },
+ "films": {
+  "full": {"route": ["oldgoa", "tambdi"], "title_beat": 32, "arrive": [13, 22], "stay": [3.4, 4], "frames": 1100}
+ },
+ "places": {
+  "oldgoa": {"name": "OLD GOA", "local": "ओल्ड गोवा", "caption": "Basilica of Bom Jesus", "stop": "Old Goa", "lon": 73.9116, "lat": 15.5009},
+  "tambdi": {"name": "TAMBDI SURLA", "local": "तांबडी सुर्ला", "caption": "Mahadeva Temple", "stop": "Tambdi Surla", "lon": 74.2523, "lat": 15.4391}
+ }
+}

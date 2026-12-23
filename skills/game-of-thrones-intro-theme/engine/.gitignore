@@ -1,0 +1,7 @@
+node_modules/
+data-cache/
+work/
+__pycache__/
+package-lock.json
+regions/goa/*
+!regions/goa/region.json

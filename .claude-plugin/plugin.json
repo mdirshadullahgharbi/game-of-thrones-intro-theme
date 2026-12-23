@@ -1,0 +1,8 @@
+{
+  "name": "game-of-thrones-intro-theme",
+  "version": "1.0.0",
+  "description": "Make a clockwork-map intro film in the style of the Game of Thrones opening titles for any state or city, drawn in code from open map data. Unofficial fan project.",
+  "author": {"name": "irshadmohd2002", "url": "https://github.com/irshadmohd2002"},
+  "homepage": "https://github.com/irshadmohd2002/game-of-thrones-intro-theme",
+  "license": "MIT"
+}

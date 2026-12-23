@@ -1,0 +1,239 @@
+{
+ "name": "Bihar",
+ "title": "BIHAR",
+ "titleLocal": "बिहार",
+ "emblem": "bihar",
+ "emblemText": "بہار",
+ "emblemFont": "fonts/naskh500.ttf",
+ "bands": "bihar",
+ "localFont": "fonts/deva700.ttf",
+ "sets": "places.js",
+ "hills": "hills.json",
+ "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
+ "map": {
+  "boundary": "BIHAR_STATE.geojson (datta07/INDIAN-SHAPEFILES)",
+  "scatter": [83.25, 24.2, 88.35, 27.6]
+ },
+ "films": {
+  "full": {
+   "route": ["patna", "vaishali", "kesariya", "vikram", "girihinda", "bihar", "nalanda", "rajgir", "bodh", "sasaram"],
+   "title_beat": 83,
+   "arrive": [13, 21, 27, 35, 42, 48, 54, 61, 67, 74],
+   "stay": [5, 3.4, 3.4, 3.4, 4, 4, 4.8, 3.4, 3.4, 4],
+   "frames": 2525
+  },
+  "short": {
+   "route": ["patna", "bihar", "nalanda", "bodh"],
+   "title_beat": 44,
+   "arrive": [13, 22, 28, 36],
+   "stay": [5, 4, 4.8, 3.4],
+   "frames": 1368
+  }
+ },
+ "places": {
+  "patna": {
+   "name": "PATNA",
+   "local": "पटना",
+   "caption": "Golghar",
+   "stop": "Golghar, Patna",
+   "lon": 85.1394,
+   "lat": 25.6203,
+   "set": "golghar",
+   "houses": 210,
+   "keepRing": true,
+   "camera": {
+    "i": [3.6, 79, 0.1],
+    "o": [3.0, 9.5, 0.36],
+    "sh": [[[2.5, 2.5, 0.3, 42, 0.3], [2.15, 4, 0.38, 30, 0.2]],
+     [[2.1, 58, 0.62, -38, 0.0], [1.75, 50, 0.66, -20, 0.0]]
+    ]
+   }
+  },
+  "vaishali": {
+   "name": "VAISHALI",
+   "local": "वैशाली",
+   "caption": "Ashokan Pillar and Stupa",
+   "stop": "Vaishali",
+   "lon": 85.109,
+   "lat": 26.014,
+   "clear": 1.4,
+   "camera": {
+    "i": [4.4, 79, 0.1],
+    "o": [3.0, 13, 0.36],
+    "sh": [[[2.2, 3.5, 0.46, -30, 0.1], [1.9, 6, 0.48, -16, 0.05]]
+    ]
+   }
+  },
+  "kesariya": {
+   "name": "KESARIYA",
+   "local": "केसरिया",
+   "caption": "Kesariya Stupa",
+   "stop": "Kesariya",
+   "lon": 84.8548,
+   "lat": 26.3341,
+   "camera": {
+    "i": [4.4, 79, 0.1],
+    "o": [3.05, 21, 0.16],
+    "sh": [[[2.1, 14, 0.22, 32, 0.1], [1.8, 20, 0.24, 18, 0.0]]
+    ]
+   }
+  },
+  "vikram": {
+   "name": "VIKRAMSHILA",
+   "local": "विक्रमशिला",
+   "caption": "Vikramshila Mahavihara",
+   "stop": "Vikramshila",
+   "lon": 87.2867,
+   "lat": 25.3244,
+   "camera": {
+    "i": [4.8, 79, 0.1],
+    "o": [3.6, 27, 0.06],
+    "sh": [[[2.2, 20, 0.16, -34, 0.1], [1.9, 27, 0.16, -18, 0.0]]
+    ]
+   }
+  },
+  "girihinda": {
+   "name": "SHEIKHPURA",
+   "local": "शेखपुरा",
+   "caption": "Girihinda Hill, Kameshwar Nath Temple",
+   "stop": "Girihinda, Sheikhpura",
+   "lon": 85.8508,
+   "lat": 25.1403,
+   "houses": 120,
+   "yaw": 22,
+   "clear": 1.75,
+   "hill": {
+    "data": "girihinda",
+    "width": 1.4,
+    "height": 0.54,
+    "top": 0.47,
+    "flatTop": [0.33, 0.29, 0.03]
+   },
+   "camera": {
+    "i": [4.8, 79, 0.2],
+    "o": [2.95, 12, 0.42],
+    "sh": [[[2.3, 7, 0.5, 36, 0.1], [1.7, 11, 0.56, 22, 0.0]]
+    ]
+   }
+  },
+  "bihar": {
+   "name": "BIHAR SHARIF",
+   "local": "बिहारशरीफ",
+   "caption": "Tomb of Malik Ibrahim Baya",
+   "stop": "Ibrahim Baya, Bihar Sharif",
+   "lon": 85.518,
+   "lat": 25.197,
+   "houses": 200,
+   "yaw": 48,
+   "clear": 1.35,
+   "hill": {
+    "data": "bihar",
+    "width": 1.35,
+    "height": 0.42,
+    "top": 0.36,
+    "flatTop": [0.47, 0.37, 0.0]
+   },
+   "camera": {
+    "i": [4.8, 79, 0.2],
+    "o": [2.75, 13, 0.4],
+    "sh": [[[2.2, 8, 0.46, -34, 0.1], [1.55, 13, 0.5, -20, 0.0]]
+    ]
+   }
+  },
+  "nalanda": {
+   "name": "NALANDA",
+   "local": "नालंदा",
+   "caption": "Nalanda Mahavihara",
+   "stop": "Nalanda",
+   "lon": 85.4438,
+   "lat": 25.1367,
+   "sweep": 14,
+   "focus2": 1.0,
+   "camera": {
+    "i": [4.9, 79, 0.1],
+    "o": [3.6, 15, 0.16],
+    "sh": [[[1.9, 4, 0.2, -30, 0.45], [1.65, 6, 0.26, -18, 0.35]],
+     [[2.1, 50, 0.35, 34, 0.0], [1.75, 42, 0.4, 20, 0.0]]
+    ]
+   }
+  },
+  "rajgir": {
+   "name": "RAJGIR",
+   "local": "राजगीर",
+   "caption": "Vishwa Shanti Stupa",
+   "stop": "Rajgir",
+   "lon": 85.42,
+   "lat": 25.03,
+   "turn": -70,
+   "clear": 1.5,
+   "hill": {
+    "height": 0.5,
+    "top": 0.5,
+    "flat": [1.25, 0.75]
+   },
+   "camera": {
+    "i": [4.8, 79, 0.2],
+    "o": [3.6, 10, 0.58],
+    "sh": [[[2.7, 4, 0.72, 34, 0.1], [2.2, 8, 0.82, 20, 0.0]]
+    ]
+   }
+  },
+  "bodh": {
+   "name": "BODH GAYA",
+   "local": "बोधगया",
+   "caption": "Mahabodhi Temple",
+   "stop": "Bodh Gaya",
+   "lon": 84.9913,
+   "lat": 24.696,
+   "houses": 90,
+   "clear": 1.6,
+   "camera": {
+    "i": [4.4, 79, 0.2],
+    "o": [3.5, 11, 0.56],
+    "sh": [[[2.6, 3, 0.5, -34, 0.1], [2.2, 6, 0.62, -20, 0.0]]
+    ]
+   }
+  },
+  "sasaram": {
+   "name": "SASARAM",
+   "local": "सासाराम",
+   "caption": "Tomb of Sher Shah Suri",
+   "stop": "Sasaram",
+   "lon": 84.0092,
+   "lat": 24.9481,
+   "houses": 110,
+   "mirror": true,
+   "camera": {
+    "i": [4.6, 79, 0.1],
+    "o": [3.3, 12, 0.3],
+    "sh": [[[2.4, 3, 0.34, 34, 0.1], [2.05, 5, 0.38, 20, 0.0]]
+    ]
+   }
+  }
+ },
+ "via": {
+  "patna>vaishali": [[85.195, 25.605], [85.207, 25.66], [85.2, 25.76], [85.17, 25.88]],
+  "vaishali>kesariya": [[85.02, 26.17]],
+  "kesariya>vikram": [[85.0, 26.1], [85.2, 25.82], [85.4, 25.6], [85.65, 25.47], [85.99, 25.38], [86.45, 25.39], [86.75, 25.28], [87.03, 25.275], [87.17, 25.33]],
+  "vikram>girihinda": [[86.95, 25.2], [86.5, 25.2], [86.1, 25.14]],
+  "girihinda>bihar": [[85.7, 25.17]],
+  "rajgir>bodh": [[85.3, 24.93], [85.12, 24.86]],
+  "bodh>sasaram": [[84.72, 24.76], [84.42, 24.86], [84.2, 24.905]]
+ },
+ "riverLabels": [["GANGA", "गंगा", 85.42, 25.575, 1], ["SON", "सोन", 84.5, 25.135, 1], ["GANGA", "गंगा", 84.95, 25.69, 1], ["KOSI", "कोसी", 86.465, 25.98, 1], ["GANGA", "गंगा", 86.9, 25.275, 1], ["PHALGU", "फल्गु", 85.02, 24.83, 0.8], ["BURHI GANDAK", "बूढ़ी गंडक", 85.36, 26.09, 1]],
+ "bridges": {
+  "truss": [[85.104, 25.664], [85.212, 25.631], [85.996, 25.375], [86.453, 25.403], [84.802, 25.569], [86.65, 26.284]],
+  "cable": [[85.303, 25.591]]
+ },
+ "labelOffsets": {
+  "Patna": [-7, 3.4],
+  "Muzaffarpur": [-1, -3.6],
+  "Darbhanga": [11, -1.2],
+  "Chhapra": [-8, -2.4],
+  "Nalanda": [9.5, 2.6],
+  "Gaya": [-8.5, 1.5],
+  "Sasaram": [0, 4],
+  "Bhagalpur": [-2, 4]
+ },
+ "hideLabels": ["Vaishali", "Munger"]
+}

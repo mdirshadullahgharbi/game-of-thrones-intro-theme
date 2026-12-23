@@ -1,0 +1,12 @@
+{
+  "name": "irshad-film-skills",
+  "description": "Film skills for Claude",
+  "owner": {"name": "irshadmohd2002", "url": "https://github.com/irshadmohd2002"},
+  "plugins": [
+    {
+      "name": "game-of-thrones-intro-theme",
+      "source": "./",
+      "description": "Make a clockwork-map intro film in the style of the Game of Thrones opening titles for any state or city. Unofficial fan project."
+    }
+  ]
+}

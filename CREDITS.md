@@ -1,0 +1,27 @@
+# Credits and licences
+
+## Map data (`skills/.../engine/regions/bihar/`: `world.json`, `mask.png`, `urban.png`, `height.bin`, `hills.json`)
+These files are a database derived from OpenStreetMap and are offered under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). If you share changed versions, share them under the same licence.
+- Rivers, lakes, bridges: © OpenStreetMap contributors, through [Overture Maps Foundation](https://docs.overturemaps.org/attribution/), release 2026-12-16
+- Forest and built-up land: © ESA WorldCover project, contains modified Copernicus Sentinel data processed by the ESA WorldCover consortium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), through Overture Maps; simplified here
+- Heights: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) by Mapzen/Tilezen. SRTM, GMTED2010 and 3DEP terrain data courtesy of the U.S. Geological Survey; ETOPO1 from the U.S. National Oceanic and Atmospheric Administration. Heights are exaggerated here. For other countries see the [full attribution list](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+- Outline of Bihar: [datta07/INDIAN-SHAPEFILES](https://github.com/datta07/INDIAN-SHAPEFILES), MIT. Community data, not certified
+- `ne:` outlines, downloaded when you ask for them: [Natural Earth](https://www.naturalearthdata.com/), public domain
+
+## Code
+- `engine/post.js` is based on `core/three/post.js` from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), changed here. MIT, see [LICENSES/Lemo-Opuscar-MIT.txt](LICENSES/Lemo-Opuscar-MIT.txt)
+- [three.js](https://threejs.org), MIT, and [Playwright](https://playwright.dev), Apache 2.0, are installed by npm and not included
+
+## Fonts (`engine/fonts/`), SIL Open Font License 1.1, see [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt)
+- Cinzel: Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+- Noto Serif Devanagari: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+- Noto Naskh Arabic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+
+These are single-weight versions; Noto Naskh Arabic is also cut down to the Arabic block.
+
+## The Bihar film
+- The tree, beads and brick base in the opening are our own drawing, inspired by the Emblem of Bihar. It is not the official emblem, and the film is not from or approved by the Government of Bihar. Do not use it in a way that suggests it is.
+- Monuments were modelled from photographs and published descriptions; no photograph is included. Assumed: which way the two hill buildings face, exact stair lines, buildings enlarged against their hills, Rajgir's hill shape, Sasaram's lake smaller than real, Vaishali's layout pulled together.
+
+## Trademarks
+*Game of Thrones* and HBO are trademarks of Home Box Office, Inc. They are used here only to describe a style.
