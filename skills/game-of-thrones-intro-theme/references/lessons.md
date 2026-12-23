@@ -14,12 +14,19 @@
 - If the first flight leaves southwards the dive would show the map upside down. The first dive stays north-up and turns behind the first cut.
 - The ending must keep the whole emblem between the black bars.
 
+**Names on the map**
+- A name that floats in the picture and is kept inside its edges slides along with the camera, and starts while the last place is still being left. It looks detached. Now each name is laid on the ground in front of its place, with the four corners of that strip worked out for every frame (`PLATE` in `film.js`), so it grows as the camera arrives.
+- It shows for about 0.5 to 2 seconds, then the corner caption takes over on the first cut. If that is too short to read, slow the end of the flight. Do not start the name earlier.
+- If the first dive stays north-up while the place faces another way, the strip follows the camera, or the name would lie on its side.
+
 **Drawing**
 - Each process needs about 3 GB of memory. Ten monuments alive at once in four processes fill 15 GB, so monuments are built just before arrival and dropped after leaving, and the final pull-out uses half the processes. If one is killed, start `draw` again with fewer `--workers`; finished frames are kept.
 - 2,525 frames at 1920 x 1080 took about 2 hours 45 minutes on 4 processor cores without a graphics card.
 - Changes to names and captions need no new drawing, only `finish`.
+- Random numbers must start again for every scene. Otherwise each drawing process gets a different pile of goods, and they jump where two processes meet.
+- A strange patch in the picture: paint one material pure blue in a copy of the code and draw one frame, to find which object it is.
 - `film.py check` lists every sudden change of picture. Anything that is not a planned cut is a jump to fix.
 
 **Process**
-- Show one place before drawing everything.
+- Show one place before drawing everything. Send a sheet of test pictures when the long drawing starts: late wishes then cost little.
 - Write names in both scripts early and have them checked.

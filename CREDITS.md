@@ -23,5 +23,10 @@ These are single-weight versions; Noto Naskh Arabic is also cut down to the Arab
 - The tree, beads and brick base in the opening are our own drawing, inspired by the Emblem of Bihar. It is not the official emblem, and the film is not from or approved by the Government of Bihar. Do not use it in a way that suggests it is.
 - Monuments were modelled from photographs and published descriptions; no photograph is included. Assumed: which way the two hill buildings face, exact stair lines, buildings enlarged against their hills, Rajgir's hill shape, Sasaram's lake smaller than real, Vaishali's layout pulled together.
 
+## The Famous Bihar film (`regions/famous-bihar/`)
+- Uses the Bihar map files above. People, food, tools and shops were modelled by eye from photographs; no photograph is included. The people, shops and houses are imagined.
+- Paintings, Tikuli boards and cloth are our own drawings in the style of the crafts, not copies of any artist's work.
+- The GI tag is shown on Shahi litchi, Mithila makhana, Madhubani painting and Silao khaja, as we read the Indian register in December 2026. Check it again before you use it. The closing line is ours, not a slogan of the Government of Bihar.
+
 ## Trademarks
 *Game of Thrones* and HBO are trademarks of Home Box Office, Inc. They are used here only to describe a style.

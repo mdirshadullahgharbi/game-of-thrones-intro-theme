@@ -7,7 +7,7 @@ description: Make a clockwork-map intro film in the style of the Game of Thrones
 
 Makes a film of about 40 to 105 seconds: sphere and bands, the whole map, then city after city, each with a monument that builds itself, and the region's name at the end. Unofficial fan style. The film is drawn in code, so it needs no video credits and has no watermark.
 
-Everything about one film is in `engine/regions/<name>/region.json`. `bihar` is a complete ten-place film. `goa` is a small starter with stand-in monuments.
+Everything about one film is in `engine/regions/<name>/region.json`. `bihar` is a complete film of ten monuments, `famous-bihar` a complete film of seven foods and crafts with people at work, on the same map. `goa` is a small starter with stand-in monuments.
 
 ## Before the first film
 Needs Node 18+, Python 3.10+ and ffmpeg. Copy `engine/` to a folder you can write to, then in it:
@@ -21,7 +21,7 @@ The last line draws three test pictures into `work/bihar-full/stills`. Look at t
 ## Steps
 1. **Agree the places.** Ask for the region and 3 to 10 places. Research which places the official tourism site and the UNESCO list promote, spread them over the map, balance communities and kinds of place, and show the list with numbers. Keep the official outline and avoid disputed borders.
 2. **Set up the region.** Read `references/new-region.md`. Write `region.json`, run `python tools/make_region.py <name>`, look at the flat map it makes, then draw test pictures. Places without a monument yet get a stand-in tower, so the whole film can be watched early.
-3. **Build the monuments.** Read `references/build-a-monument.md`. Collect three or more real photos of each first. Build one, show it, then do the rest.
+3. **Build the monuments.** Read `references/build-a-monument.md`. Collect three or more real photos of each first. Build one, show it, then do the rest. For food, crafts or people at work, read `references/people-and-products.md` too.
 4. **Set the timing.** Read `references/music-and-timing.md`. Arrivals and cuts sit on whole beats.
 5. **Show a short test**: the opening and the first two places. Drawing the whole film takes hours, so get a yes first.
    `python film.py draw <name> --from 0 --to 825`, or a quick draft of everything with `--width 640 --work work/draft`.
@@ -40,13 +40,15 @@ Measured on the original titles (`references/camera-study.md`):
 6. Monuments are tiny on the whole map and fill the picture in the close views.
 7. The camera never stands still, and something is always growing.
 8. Dark, warm, low color, soft dark edges, a thin zone of sharpness, real motion blur.
-9. The place name appears on the map the moment the camera heads for it.
+9. A place name lies on the ground at its own place and comes into view when the camera arrives there. It never appears while the last place is still being left, and never slides along with the camera.
 
 ## Check before handing over
 - `film.py check` lists only planned cuts.
 - Every name is right in both scripts, checked against an official source or a native speaker.
 - The outline is the official one, and each monument looks like itself. Say which parts are assumed.
-- Religious places are shown with respect.
+- Each place name sits still on its own spot of the map and can be read before the first cut.
+- Religious places are shown with respect. People are shown working with dignity.
+- Claims on screen, such as a GI tag, are checked in the official register.
 - The credit line from `region.json` is in the caption.
 - Tell the person what they may not use: the show's music, logos, sigils and title font belong to their owners.
 

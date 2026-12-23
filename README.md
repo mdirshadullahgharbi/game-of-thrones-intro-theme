@@ -9,7 +9,7 @@
 ## What you get
 - **Everything is drawn in code** (three.js), so there are no video credits to buy and no watermark.
 - **Real maps.** Rivers, bridges, forests, towns and heights come from open data, for any region you name.
-- **A complete example:** Bihar, India, with ten monuments, 105 seconds. A 57 second version is included.
+- **Two complete examples** from Bihar, India: ten monuments (105 seconds), and seven famous foods and crafts with people at work (89 seconds). Each has a version under a minute.
 - **A starter for a new region:** Goa, with stand-in towers where your monuments will go.
 - **The camera rules** of the original titles, measured shot by shot, and a list of mistakes already made so you do not have to.
 
@@ -35,6 +35,7 @@ npm install && npx playwright install chromium
 pip install -r requirements.txt
 
 python film.py beat bihar 14 35 62 --width 640     # three test pictures
+python film.py still famous-bihar 14 24 34 --width 640   # the second film
 python film.py draw bihar                          # every frame
 python film.py finish bihar                        # video.mp4 and sideways.mp4, silent
 ```

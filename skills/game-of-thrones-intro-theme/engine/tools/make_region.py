@@ -22,7 +22,7 @@ def names():
             if n=='.notdef':raise SystemExit(f'{font.name} has no letters for "{text}": set localFont in region.json to a font that has')
             pen=DecomposingRecordingPen(gs);gs[n].draw(pen);out.append(dict(x=x+p.x_offset,y=p.y_offset,cmd=[[c,[list(q) for q in v]] for c,v in pen.value]));x+=p.x_advance
         return dict(upm=t['head'].unitsPerEm,w=x,g=out)
-    en,lo=ENG/'fonts/cinzel900.ttf',ENG/RG.get('localFont','fonts/deva700.ttf')
+    en,lo=ENG/RG.get('titleFont','fonts/cinzel900.ttf'),ENG/RG.get('localFont','fonts/deva700.ttf')
     G={RG['title']:dict(en=run(RG['title'],en),local=run(RG['titleLocal'],lo))}
     if RG.get('emblemText'):G['EMBLEM']=run(RG['emblemText'],ENG/RG['emblemFont'])
     json.dump(G,open(D/'glyphs.json','w'),separators=(',',':'));print('letters done')

@@ -21,6 +21,8 @@ print('beat', lag[ok][ac[ok].argmax()], 's; first hits', hits[:6])
 - `arrive`: whole beats. `stay`: beats before pulling away, 3.4 for one cut view, 4.8 to 5 for two.
 - Between leaving and the next arrival: 2.5 to 3 beats for near places, 4 to 5 for far ones.
 - The camera needs about 5 beats to pull out to the whole map: `title_beat` = last `arrive` + `stay` + 5.
+- `fade`: `[beats after the title, length]` of the fade to black. `end_line`: one line under the title, `{"local": "...", "text": "...", "beat": 3.3}`.
+- To start the film later in a track, change `first_beat`. `famous-bihar` uses -0.1545, because its song starts 8 seconds in.
 - `frames` = 24 x length in seconds. Leave at least 10 beats after `title_beat`.
 
 ## Lengths that worked
