@@ -1,7 +1,7 @@
 {
   "name": "irshad-film-skills",
   "description": "Film skills for Claude",
-  "owner": {"name": "irshadmohd2002", "url": "https://github.com/irshadmohd2002"},
+  "owner": {"name": "mdirshadullahgharbi", "url": "https://github.com/mdirshadullahgharbi"},
   "plugins": [
     {
       "name": "game-of-thrones-intro-theme",

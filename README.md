@@ -18,7 +18,7 @@
 ## Install
 **Claude Code**
 ```
-claude plugin marketplace add irshadmohd2002/game-of-thrones-intro-theme
+claude plugin marketplace add mdirshadullahgharbi/game-of-thrones-intro-theme
 claude plugin install game-of-thrones-intro-theme@irshad-film-skills
 ```
 **Any agent that reads skills:** copy `skills/game-of-thrones-intro-theme` into its skills folder, for example `~/.claude/skills/`.
@@ -29,7 +29,7 @@ Then ask:
 ## Use it without Claude
 You need Node 18+, Python 3.10+ and ffmpeg.
 ```
-git clone https://github.com/irshadmohd2002/game-of-thrones-intro-theme
+git clone https://github.com/mdirshadullahgharbi/game-of-thrones-intro-theme
 cd game-of-thrones-intro-theme/skills/game-of-thrones-intro-theme/engine
 npm install && npx playwright install chromium
 pip install -r requirements.txt
