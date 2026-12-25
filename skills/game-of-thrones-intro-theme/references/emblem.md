@@ -41,4 +41,16 @@ export default ({gold, green}) => {
 ```
 It is given `gold`, `green`, `brass`, `bead`, `brick` (materials), `gear` and `word` (helpers from `film.js`). Add `"bands": "leaves"` or leave it out for plain leaves on the bands.
 
-Shape it from photos of the real animal or plant, like a monument. Check it in the opening and at the end: `python film.py beat <name> 2 4 <title beat + 4> --width 1024`. It must be recognised at once, and lie completely between the black bars.
+Shape it from photos of the real animal or plant, like a monument.
+
+### An animal's face
+A face is judged at once, so it must look like the real animal, not like a toy.
+- Pick the animal of the place and its local form: for Kolkata the tiger of the Sundarbans, for Delhi an Asiatic lion. Use photos of that population for coat and stripes.
+- Measure on two or three straight front photos before shaping: distance between the inner eye corners, width of the nose, eye line to nose, width of the muzzle, all as shares of the head's width. On our tiger photos the eyes stand about 1.5 nose widths apart. Eyes too close together was the first mistake that viewers saw.
+- Eyes small, deep under the brow, with a dark rim and one highlight. Nose leather with nostrils. Muzzle in two pads, not a ball.
+- Fur follows real directions: back from the nose, outwards on the cheeks. Relief is enough in three.js (`city-engine/delhi/lion.py` sculpts one); hair needs Blender (`blender.md`).
+- Compare with a photo at the same angle, side by side, before it goes into the sphere.
+- One natural head, front view. No lions back to back, no crown, wheel or shield.
+
+### Check
+Check it in the opening and at the end: `python film.py beat <name> 2 4 <title beat + 4> --width 1024`. It must be recognised at once, and lie completely between the black bars.

@@ -10,12 +10,14 @@
 - `pow(x, 3.)` with a negative x is undefined in shader code and may come out positive: buildings then start far too tall and shrink. Write `x*x*x`, or clamp first.
 - If a camera position has no sun values of its own, the light can become NaN and a whole flight goes dark. Give every position defaults.
 - Bridges and flyovers crossing a close view: those on land within 2.9 units of a monument are skipped.
+- Bright roof edges on every tower at night look like neon tubes. Light windows, not edges.
 
 **Movement**
 - Stairs floating before the wall was there: hide each piece until its time, and start it after its support.
 - Fast dives need more in-between pictures or the blur shows separate copies. The number follows the camera speed (2 to 14).
 - If the first flight leaves southwards the dive would show the map upside down. The first dive stays north-up and turns behind the first cut.
 - The ending must keep the whole emblem between the black bars.
+- City films have more lessons of their own at the end of `city-film.md`.
 
 **Names on the map**
 - A name that floats in the picture and is kept inside its edges slides along with the camera, and starts while the last place is still being left. It looks detached. Now each name is laid on the ground in front of its place, with the four corners of that strip worked out for every frame (`PLATE` in `film.js`), so it grows as the camera arrives.

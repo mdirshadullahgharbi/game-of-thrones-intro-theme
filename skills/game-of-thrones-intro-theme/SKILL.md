@@ -7,7 +7,9 @@ description: Make a clockwork-map intro film in the style of the Game of Thrones
 
 Makes a film of about 40 to 105 seconds: sphere and bands, the whole map, then city after city, each with a monument that builds itself, and the region's name at the end. Unofficial fan style. The film is drawn in code, so it needs no video credits and has no watermark.
 
-Everything about one film is in `engine/regions/<name>/region.json`. `bihar` is a complete film of ten monuments, `famous-bihar` a complete film of seven foods and crafts with people at work, on the same map. `goa` is a small starter with stand-in monuments.
+**Two engines.** `engine/` draws a state or country as a stylised map, mostly from a settings file. `city-engine/` draws one real city at true scale, with its real streets and buildings; `delhi` and `dubai` are complete films. For a single city read `references/city-film.md` first, and use its commands instead of the ones below; the order of work and the rules are the same.
+
+For `engine/`, everything about one film is in `engine/regions/<name>/region.json`. `bihar` is a complete film of ten monuments, `famous-bihar` a complete film of seven foods and crafts with people at work, on the same map. `goa` is a small starter with stand-in monuments.
 
 ## Before the first film
 Needs Node 18+, Python 3.10+ and ffmpeg. Copy `engine/` to a folder you can write to, then in it:
@@ -42,19 +44,25 @@ Measured on the original titles (`references/camera-study.md`):
 8. Dark, warm, low color, soft dark edges, a thin zone of sharpness, real motion blur.
 9. A place name lies on the ground at its own place and comes into view when the camera arrives there. It never appears while the last place is still being left, and never slides along with the camera.
 10. Accurate and realistic, or left out. This covers every element, also cars, boats, houses and trees far in the background. The monument in focus is as exact as its photos and published measurements allow. Anything that looks grossly wrong is removed.
-11. Every place opens and ends with its own symbol. Use the official emblem only if the law clearly allows it; otherwise make an original sculpture of a similar symbol, such as a falcon for Dubai, peepal leaves for Bihar or a lion's face for Delhi.
+11. Every place opens and ends with its own symbol. Use the official emblem only if the law clearly allows it; otherwise make an original sculpture of a similar symbol, such as a falcon for Dubai, peepal leaves for Bihar or a lion's face for Delhi. An animal must look like the real one: measure the spacing of eyes, nose and muzzle on real photos first (`references/emblem.md`).
+12. The light matches the time of day at each stop: sunrise, morning, midday, afternoon, golden late afternoon, sunset or night. The stops run through one day in order, and the light changes during the flights, never at a cut. The table is in `references/city-film.md`.
+13. Extreme close-ups of turning clockwork are for a few seconds at the very start and end only.
 
 ## Check before handing over
 - `film.py check` lists only planned cuts.
 - Every name is right in both scripts, checked against an official source or a native speaker.
 - The outline is the official one. Each monument was compared with real photos side by side. Say which parts are assumed.
 - The background was looked at in full size: nothing flat, floating, wrongly sized or foreign to the place. What could not be made right was removed.
+- The light at each stop fits its hour, with one sun and shadows on the right side.
 - The symbol is allowed or our own, and does not look like an official seal.
 - Each place name sits still on its own spot of the map and can be read before the first cut.
 - Religious places are shown with respect. People are shown working with dignity.
 - Claims on screen, such as a GI tag, are checked in the official register.
 - The credit line from `region.json` is in the caption.
 - Tell the person what they may not use: the show's music, logos, sigils and title font belong to their owners.
+
+## Blender, only as an option
+three.js is the method of this skill. Offer Blender when the person wants the most real light, metal or fur and has a graphics card. Say plainly what it costs: about 6.4 seconds per picture on an RTX 4050 laptop against about 0.8, so about 3.5 hours for 2,000 pictures, and that the map, the sphere and the flights do not exist in Blender yet. Read `references/blender.md` and make one short shot in both before deciding.
 
 ## Music
 No music is included. The film is silent and timed to a steady beat. See `references/music-and-timing.md` for matching a track the person has the right to use.

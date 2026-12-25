@@ -1,0 +1,28 @@
+// carved stone, drawn twice: once in colour, once as height. No lettering: the real inscriptions are never imitated.
+import {PI,mix,RN} from './util.js';
+import {canvas} from './kit.js';
+// after drawing: relief is rounded off, hollows gather dirt, faces get grain and old wear, so it reads as cut stone
+export function pair(w,h,ppm,f,wear=1){let H;const c=canvas(w,h,g=>{const raw=canvas(w,h,b=>{b.fillStyle='#808080';b.fillRect(0,0,w,h);f(g,b,w,h,ppm)});const bl=q=>canvas(w,h,b=>{b.filter=`blur(${q}px)`;b.drawImage(raw,0,0)}).getContext('2d').getImageData(0,0,w,h).data;
+ const s=bl(ppm*.010),m=bl(ppm*.035),l=bl(ppm*.12),im=g.getImageData(0,0,w,h),d=im.data;H=canvas(w,h,b=>{const o=b.createImageData(w,h),z=o.data;let r=12345;const lo=new Float32Array(((w>>3)+2)*((h>>3)+2));for(let i=0;i<lo.length;i++){r=(r*16807)%2147483647;lo[i]=r/2147483647}const W8=(w>>3)+2;
+  for(let y=0;y<h;y++){const y8=y/8,yi=y8|0,yf=y8-yi;for(let x=0;x<w;x++){const i=(y*w+x)*4,x8=x/8,xi=x8|0,xf=x8-xi,k=yi*W8+xi,n1=(lo[k]*(1-xf)+lo[k+1]*xf)*(1-yf)+(lo[k+W8]*(1-xf)+lo[k+W8+1]*xf)*yf;r=(r*16807)%2147483647;const n=r/2147483647;const hv=s[i]*.75+m[i]*.25,ao=Math.max(-.32,Math.min(.55,((m[i]-s[i])*.7+(l[i]-m[i])*.55)/95)),t=(1-ao*.52)*(1+wear*((n-.5)*.16+(n1-.5)*.20));d[i]*=t;d[i+1]*=t*(1-ao*.10);d[i+2]*=t*(1-ao*.16);const v=hv+wear*((n-.5)*13+(n1-.5)*20);z[i]=z[i+1]=z[i+2]=v;z[i+3]=255}}b.putImageData(o,0,0)});g.putImageData(im,0,0)});return[c,H]}
+export function courses(g,b,x0,y0,w,h,ppm,pick,r,ch=[.32,.5],bw=[.55,1.3]){let y=y0;while(y<y0+h-1){const cH=Math.min(y0+h-y,ppm*mix(ch[0],ch[1],r()));let x=x0-r()*ppm;const rowc=r();while(x<x0+w){const bW=ppm*mix(bw[0],bw[1],r());g.fillStyle=pick(r,rowc,(y-y0)/h);g.fillRect(x,y,bW,cH);const v=122+(r()*16|0);b.fillStyle=`rgb(${v},${v},${v})`;b.fillRect(x,y,bW,cH);
+  for(let i=0;i<bW*cH/520;i++){g.fillStyle=r()<.5?'rgba(60,24,12,.13)':'rgba(255,225,190,.10)';const s=1+r()*4;g.fillRect(x+r()*bW,y+r()*cH,s*2.2,s*.7)}
+  // chisel marks
+  b.strokeStyle='rgba(60,60,60,.25)';b.lineWidth=1;for(let i=0;i<bW/9;i++){const q=x+r()*bW,z=y+r()*cH;b.beginPath();b.moveTo(q,z);b.lineTo(q+5,z+7);b.stroke()}
+  g.fillStyle='rgba(40,16,8,.55)';g.fillRect(x,y,1.6,cH);b.fillStyle='#3a3a3a';b.fillRect(x,y,2,cH);x+=bW}
+  g.fillStyle='rgba(40,16,8,.5)';g.fillRect(x0,y,w,1.6);b.fillStyle='#3a3a3a';b.fillRect(x0,y,w,2);y+=cH}}
+const both=(g,b,col,hi,f)=>{g.save();b.save();g.fillStyle=g.strokeStyle=col;b.fillStyle=b.strokeStyle=hi;f(g);f(b);g.restore();b.restore()};
+const leaf=(c,x,y,a,l,w)=>{c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.45,-w,l,0);c.quadraticCurveTo(l*.45,w,0,0);c.fill();c.restore()};
+// kinds: vine (rolling scrolls with leaves), lace (crossed ovals), knot (squares in rings), teeth, beads
+export function band(g,b,x0,y0,w,h,kind,{bg='#97604a',fg='#ad745a',hi='#b98166'}={}){
+ g.fillStyle=bg;g.fillRect(x0,y0,w,h);b.fillStyle='#2c2c2c';b.fillRect(x0,y0,w,h);const B=(c,k,f)=>both(g,b,c,k,f),cy=y0+h/2;
+ const rim=Math.max(2,h*.07);B(hi,'#e8e8e8',c=>{c.fillRect(x0,y0,w,rim);c.fillRect(x0,y0+h-rim,w,rim)});const H=h-2.6*rim;
+ if(kind=='vine'){{const r=RN(x0+y0+w|0||7),n=Math.round(w*h/(H*H)*46);B(fg,'#8c8c8c',c=>{const q=RN(77);for(let i=0;i<n;i++)leaf(c,x0+q()*w,cy+(q()-.5)*H*.92,q()*7,H*(.10+.09*q()),H*.035)})}const n=Math.max(1,Math.round(w/(H*1.05))),p=w/n;for(let i=-1;i<=n;i++){const cx=x0+(i+.5)*p,s=i%2?1:-1;B(fg,'#c4c4c4',c=>{c.lineWidth=H*.075;c.beginPath();c.moveTo(cx-p/2,cy);c.bezierCurveTo(cx-p*.25,cy+s*H*.62,cx+p*.25,cy+s*H*.62,cx+p/2,cy);c.stroke();c.lineWidth=H*.06;c.beginPath();for(let k=0;k<=40;k++){const a=k/40*PI*3.1+(s>0?PI/2:-PI/2),r=H*.37*(1-k/47);c.lineTo(cx+r*Math.cos(a)*.95,cy-s*H*.02+r*Math.sin(a))}c.stroke();
+   for(let k=0;k<9;k++){const a=k/9*2*PI+s;leaf(c,cx+H*.36*Math.cos(a),cy+H*.36*Math.sin(a),a+1.0,H*.17,H*.06)}});B(hi,'#f4f4f4',c=>{for(let k=0;k<6;k++)leaf(c,cx,cy,k/6*2*PI,H*.15,H*.055);c.beginPath();c.arc(cx,cy,H*.035,0,7);c.fill();for(const q of [-1,1]){leaf(c,cx+q*p*.48,cy-s*H*.10,-s*PI/2+q*.5,H*.26,H*.09);leaf(c,cx+q*p*.46,cy+s*H*.16,s*PI/2-q*.4,H*.2,H*.08)}})}}
+ else if(kind=='lace'){const n=Math.max(2,Math.round(w/(H*1.35))),p=w/n;B(fg,'#cfcfcf',c=>{c.lineWidth=H*.10;for(let o=0;o<2;o++){c.beginPath();for(let i=0;i<=n*16;i++){const x=x0+i/16*p;c.lineTo(x,cy+(o?-1:1)*H*.40*Math.sin(i/16*PI*2))}c.stroke()}});B(hi,'#f2f2f2',c=>{for(let i=0;i<=n*2;i++){c.beginPath();c.ellipse(x0+(i+.5)*p/2,cy,H*.15,H*.17,0,0,7);c.fill()}});B(bg,'#404040',c=>{for(let i=0;i<=n*2;i++){c.beginPath();c.arc(x0+(i+.5)*p/2,cy,H*.06,0,7);c.fill()}})}
+ else if(kind=='knot'){const n=Math.max(1,Math.round(w/(H*1.05))),p=w/n;for(let i=0;i<n;i++){const cx=x0+(i+.5)*p;B(fg,'#cccccc',c=>{c.lineWidth=H*.07;for(const a of [0,PI/4]){c.save();c.translate(cx,cy);c.rotate(a);c.strokeRect(-H*.29,-H*.29,H*.58,H*.58);c.restore()}});B(hi,'#f4f4f4',c=>{for(let k=0;k<8;k++)leaf(c,cx,cy,k/8*2*PI,H*.22,H*.05);for(const q of [-1,1]){leaf(c,cx+p/2,cy,q*PI/2,H*.40,H*.10)}})}}
+ else if(kind=='teeth'){const n=Math.round(w/(h*.8)),p=w/n;B(fg,'#e0e0e0',c=>{for(let i=0;i<n;i++){c.beginPath();c.moveTo(x0+i*p,y0+rim);c.lineTo(x0+(i+1)*p,y0+rim);c.lineTo(x0+(i+.5)*p,y0+h-rim);c.fill()}})}
+ else{const n=Math.round(w/(h*.8)),p=w/n;B(fg,'#e4e4e4',c=>{for(let i=0;i<n;i++){c.beginPath();c.ellipse(x0+(i+.5)*p,cy,p*.36,H*.42,0,0,7);c.fill()}})}
+}
+// soot and rain streaks below ledges
+export function streaks(g,w,h,r,n,col='30,14,8'){for(let i=0;i<n;i++){const x=r()*w,y=r()*h,l=h*(.05+.22*r()),q=3+r()*16,k=g.createLinearGradient(0,y,0,y+l);k.addColorStop(0,`rgba(${col},${.05+.16*r()})`);k.addColorStop(1,`rgba(${col},0)`);g.fillStyle=k;g.fillRect(x,y,q,l)}}

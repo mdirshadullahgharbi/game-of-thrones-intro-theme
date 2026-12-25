@@ -17,6 +17,13 @@
 
 ![Six frames from the Bihar film](docs/bihar-film.jpg)
 
+## New: films of one real city
+The second engine builds a whole city at true scale, with every mapped building and street in its real place. Two complete films of seven stops come with it, each 89.5 seconds:
+- **Delhi:** Red Fort, Jama Masjid, Qutub Minar, Lotus Temple, Humayun's Tomb, Akshardham, India Gate, with metro trains, buses and autos as solid models.
+- **Dubai:** Burj Al Arab, Palm Jumeirah, Museum of the Future, Dubai Frame, Jumeirah Mosque, Dubai Mall, Burj Khalifa at dusk.
+
+The light follows one day, from morning to night. A new city needs its landmarks modelled in code: [how it works](skills/game-of-thrones-intro-theme/references/city-film.md). There is also a [guide to Blender](skills/game-of-thrones-intro-theme/references/blender.md) as an option, with measured times.
+
 ## Install
 **Claude Code**
 ```
@@ -40,6 +47,11 @@ python film.py beat bihar 14 35 62 --width 640     # three test pictures
 python film.py still famous-bihar 14 24 34 --width 640   # the second film
 python film.py draw bihar                          # every frame
 python film.py finish bihar                        # video.mp4 and sideways.mp4, silent
+
+cd ../city-engine                                  # one real city
+npm install && pip install -r requirements.txt
+python city.py map delhi                           # download the map, once
+python city.py beat delhi 14.5 22 37 56 72 --width 960
 ```
 
 ## Good to know
@@ -51,7 +63,7 @@ python film.py finish bihar                        # video.mp4 and sideways.mp4,
 
 ## Licence
 - Code and guides: [MIT](LICENSE).
-- Map files in `engine/regions/bihar`: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Fonts: SIL Open Font License.
+- Map files in `engine/regions/bihar`, `metro.json` and `lines.json` in `city-engine/dubai`: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Fonts: SIL Open Font License.
 - **Films you make must show this line:** Map data © OpenStreetMap contributors, Overture Maps Foundation
 
 Full list of sources: [CREDITS.md](CREDITS.md). The idea of doing this for Indian places was inspired by the reels of [@iamshankhadeep](https://www.instagram.com/iamshankhadeep/); none of that work is used here.

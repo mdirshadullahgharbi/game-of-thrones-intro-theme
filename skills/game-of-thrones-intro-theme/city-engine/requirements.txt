@@ -1,0 +1,10 @@
+fonttools
+mapbox-earcut
+numpy
+opencv-python-headless
+pillow
+pyarrow
+scikit-image
+scipy
+shapely
+uharfbuzz

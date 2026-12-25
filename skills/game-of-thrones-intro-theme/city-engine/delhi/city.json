@@ -1,0 +1,22 @@
+{
+ "name": "Delhi",
+ "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
+ "title": {"en": ["DELHI", "cinzel700.ttf"], "hi": ["दिल्ली", "deva700.ttf"], "tag": ["ये दिल्ली है मेरे यार", "deva700.ttf"]},
+ "map": {"wide": [76.80, 28.38, 77.40, 28.90], "near": [77.14, 28.49, 77.32, 28.69], "outline": true, "sculpture": "lion.py"},
+ "beats": {"first": -0.1545, "seconds": 1.0615},
+ "frames": 2148,
+ "draw": "&mb=1&ss=1.5",
+ "local": {"font": "deva700.ttf", "size": 66, "y": 172},
+ "places": [
+  {"arrive": 13, "caption": [1.5, 6], "name_stays": 1.35, "en": "RED FORT", "local": "लाल क़िला", "line": "The palace fort of Shah Jahan"},
+  {"arrive": 21, "caption": [1.75, 6], "name_stays": 1.6, "en": "JAMA MASJID", "local": "जामा मस्जिद", "line": "Old Delhi, built 1650 to 1656"},
+  {"arrive": 33, "caption": [2.2, 8], "name_stays": 2.05, "en": "QUTUB MINAR", "local": "क़ुतुब मीनार", "line": "72.5 m of red sandstone and marble"},
+  {"arrive": 45, "caption": [2.05, 6], "name_stays": 1.9, "en": "LOTUS TEMPLE", "local": "लोटस टेंपल", "line": "27 petals of white marble"},
+  {"arrive": 54, "caption": [1.95, 5], "name_stays": 1.8, "en": "HUMAYUN'S TOMB", "local": "हुमायूँ का मक़बरा", "line": "A garden tomb of the 16th century"},
+  {"arrive": 63, "caption": [2.55, 5], "name_stays": 2.4, "en": "AKSHARDHAM", "local": "अक्षरधाम", "line": "Carved pink stone and marble"},
+  {"arrive": 71, "caption": [1.2, 6.2], "name_stays": 1.05, "en": "INDIA GATE", "local": "इंडिया गेट", "line": "42 m high"}
+ ],
+ "cuts": [17, 23, 25, 37, 39, 47, 49, 57, 66, 73, 75, 80],
+ "lighten": [61.5, 64.5, 70, 72, 0.24],
+ "short": {"parts": [[0, 1047], [1786, 2148]], "blend": 7}
+}

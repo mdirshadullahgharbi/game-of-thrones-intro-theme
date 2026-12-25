@@ -3,3 +3,4 @@ data-cache/
 work/
 __pycache__/
 .DS_Store
+skills/*/city-engine/*/map/

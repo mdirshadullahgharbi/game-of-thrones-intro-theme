@@ -1,0 +1,12 @@
+// node draw.js <city> <width> <out folder> <job>... ; job = 12.5 for a picture at that second, or f<first>-<last> for a run of frames.  names <city> <file> writes where the names lie.
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path'),ROOT=path.join(__dirname,'../..');
+if(!fs.existsSync(path.join(__dirname,'../node_modules/three'))){console.log('three.js is missing: run "npm install" in the city-engine folder first');process.exit(1)}
+const T={'.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.ttf':'font/ttf'},[,,A,...X]=process.argv,names=A=='names',city=names?X[0]:A;
+(async()=>{const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){if(!/favicon/.test(f)&&q.method!='HEAD')console.log('404',path.relative(ROOT,f));r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();
+p.on('console',m=>{const s=m.text();if(/^error film/.test(s)){console.log(s);process.exit(1)}if((m.type()=='error'||/^error/.test(s))&&!/404/.test(s))console.log(s.slice(0,600))});p.on('pageerror',e=>{console.log('page error:',e.message);process.exit(1)});
+await p.goto(`http://127.0.0.1:${srv.address().port}/city-engine/${city}/index.html?w=${names?320:X[0]}${process.env.Q||''}`);await p.waitForFunction('window.ready',null,{timeout:600000});
+if(names){const P=JSON.parse(fs.readFileSync(path.join(__dirname,'..',city,'plates.json')));fs.writeFileSync(X[1],JSON.stringify(await p.evaluate(([P,n])=>Array.from({length:n},(_,i)=>i<215?null:window.PLATE(i/24,P)),[P,+process.env.LAST])))}
+else{const out=X[1];fs.mkdirSync(out,{recursive:true});const shot=async(t,f)=>{if(fs.existsSync(f)&&fs.statSync(f).size)return;const d=await p.evaluate(t=>window.at(1,t),t);fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'))};
+ for(const j of X.slice(2)){if(j.startsWith('f')){const [a,z]=j.slice(1).split('-').map(Number);for(let i=a;i<=z;i++)await shot(i/24,`${out}/${String(i).padStart(4,'0')}.jpg`)}else{const f=`${out}/t${(+j).toFixed(2).padStart(6,'0')}.jpg`;fs.rmSync(f,{force:true});await shot(+j,f)}}}
+await b.close();srv.close()})();

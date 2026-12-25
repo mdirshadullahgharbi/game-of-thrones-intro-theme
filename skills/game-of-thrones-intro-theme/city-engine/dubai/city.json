@@ -1,0 +1,22 @@
+{
+ "name": "Dubai",
+ "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
+ "title": {"en": ["WELCOME TO DUBAI", "cinzel700.ttf"], "ar": ["مرحباً بكم في دبي", "amiri700.ttf"]},
+ "map": {"wide": [54.90, 24.93, 55.45, 25.36], "near": [54.90, 24.93, 55.45, 25.36]},
+ "beats": {"first": -0.1545, "seconds": 1.0615},
+ "frames": 2148,
+ "draw": "&mb=1",
+ "local": {"font": "amiri700.ttf", "size": 64, "y": 168},
+ "places": [
+  {"arrive": 13, "name_from": 11.0, "caption": [0, 7.9], "en": "BURJ AL ARAB", "local": "برج العرب", "line": "A sail on the sea"},
+  {"arrive": 24, "name_from": 22.14, "caption": [0, 2.95], "en": "PALM JUMEIRAH", "local": "نخلة جميرا", "line": "An island in the shape of a palm"},
+  {"arrive": 36, "name_from": 35.1, "caption": [0, 5.7], "en": "MUSEUM OF THE FUTURE", "local": "متحف المستقبل", "line": "Arabic calligraphy for windows"},
+  {"arrive": 44, "name_from": 42.62, "caption": [0, 4.7], "en": "DUBAI FRAME", "local": "برواز دبي", "line": "150 m tall, 93 m across"},
+  {"arrive": 51, "name_from": 49.62, "caption": [0, 4.7], "en": "JUMEIRAH MOSQUE", "local": "مسجد جميرا", "line": "Carved stone, twin minarets"},
+  {"arrive": 58, "name_from": 57.1, "caption": [0, 4.7], "en": "DUBAI MALL", "local": "دبي مول", "line": "Home of the Dubai Aquarium"},
+  {"arrive": 64, "name_from": 63.22, "caption": [0, 5.95], "en": "BURJ KHALIFA", "local": "برج خليفة", "line": "828 m high"}
+ ],
+ "more_captions": [{"at": 27, "until": 31.9, "en": "ATLANTIS, THE PALM", "local": "أتلانتس النخلة", "line": "On the outer crescent of the island"}],
+ "cuts": [13, 17, 27, 36, 39, 44, 46, 51, 53, 58, 60, 64, 68, 70, 77],
+ "short": {"beats": [[3, 31], [35, 41], [63, 84]]}
+}

@@ -8,14 +8,22 @@ These files are a database derived from OpenStreetMap and are offered under the 
 - Outline of Bihar: [datta07/INDIAN-SHAPEFILES](https://github.com/datta07/INDIAN-SHAPEFILES), MIT. Community data, not certified
 - `ne:` outlines, downloaded when you ask for them: [Natural Earth](https://www.naturalearthdata.com/), public domain
 
+## City films (`skills/.../city-engine/`)
+- `dubai/metro.json`, `dubai/lines.json`, and the coordinates of roads, footprints and stations written into the code of both cities come from OpenStreetMap: © OpenStreetMap contributors, through Overture Maps Foundation, release 2026-12-16, offered under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The full map is not included; `city.py map` downloads it for you, under the same licence.
+- Landmarks were modelled from photographs and published sizes; no photograph is included. Sources and everything that is assumed: [Delhi](skills/game-of-thrones-intro-theme/city-engine/delhi/SOURCES.md), [Dubai](skills/game-of-thrones-intro-theme/city-engine/dubai/SOURCES.md).
+- The words on the Museum of the Future are by Sheikh Mohammed bin Rashid Al Maktoum, as on the real building.
+- The lion's face and the falcon are original sculptures, not official emblems. The films are not from or approved by any government, owner or operator of the places shown. Names of buildings belong to their owners.
+
 ## Code
-- `engine/post.js` is based on `core/three/post.js` from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), changed here. MIT, see [LICENSES/Lemo-Opuscar-MIT.txt](LICENSES/Lemo-Opuscar-MIT.txt)
+- `engine/post.js` is based on `core/three/post.js` from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), changed here. MIT, see [LICENSES/Lemo-Opuscar-MIT.txt](LICENSES/Lemo-Opuscar-MIT.txt). The `post.js` files in `city-engine/` have the same origin
+- The advice on clockwork close-ups refers to the "Clockwork Macro" recipe of [krisuuu2/code-animation-skill](https://github.com/krisuuu2/code-animation-skill), MIT. No code or text of it is included
 - [three.js](https://threejs.org), MIT, and [Playwright](https://playwright.dev), Apache 2.0, are installed by npm and not included
 
 ## Fonts (`engine/fonts/`), SIL Open Font License 1.1, see [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt)
 - Cinzel: Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
 - Noto Serif Devanagari: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
 - Noto Naskh Arabic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+- Amiri Bold: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri)
 
 These are single-weight versions; Noto Naskh Arabic is also cut down to the Arabic block.
 
