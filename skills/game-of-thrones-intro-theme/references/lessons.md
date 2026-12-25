@@ -6,7 +6,9 @@
 - White sparkles on walls: a zero-length direction in the shader. Give it a fallback.
 - Bright, simple trees next to detailed ones look foreign. Same dark greens everywhere.
 - Water seen from straight above showed square blocks. Ripples now fade out when looking down.
-- Cars drawn as flat patches looked like lights on the road. Give them a body, a cabin, wheels and their real height, or leave the road empty. See `accuracy.md`.
+- Cars painted into the road surface looked right from high up, but like lamps set in the asphalt from a low camera. Never paint something that stands up in reality into the ground: build small solid models with shadows, or leave the road empty. See `accuracy.md`.
+- `pow(x, 3.)` with a negative x is undefined in shader code and may come out positive: buildings then start far too tall and shrink. Write `x*x*x`, or clamp first.
+- If a camera position has no sun values of its own, the light can become NaN and a whole flight goes dark. Give every position defaults.
 - Bridges and flyovers crossing a close view: those on land within 2.9 units of a monument are skipped.
 
 **Movement**

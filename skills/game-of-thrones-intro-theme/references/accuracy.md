@@ -14,7 +14,7 @@ Applies to everything in the picture, the background too. One wrong detail far a
 ## Everything else
 | Thing | Must be right | Leave it out if |
 |---|---|---|
-| Cars, buses, trains | real length, width and height; body, cabin and wheels; colors really used there; on the correct side of the road, along the lane, at a believable speed | the camera comes close enough to see a box, or so far that only a flat patch or two lights remain |
+| Cars, buses, trains | real length, width and height; body, cabin and wheels; colors really used there; on the correct side of the road, along the lane, at a believable speed | the camera comes close enough to see a box, or so far that only a flat patch or two lights remain (shorter than about 15 pixels). Never paint them into the road surface |
 | Boats, planes | the type that is used there, a wake behind a moving boat, no route through land or buildings | the route or type is a guess that a local person would laugh at |
 | Metro and railway | real line and stations from the map; no trains where the line runs in a tunnel | the line is not in the data |
 | Houses | roof shape, color and height of that city | they stand in front of the monument |
