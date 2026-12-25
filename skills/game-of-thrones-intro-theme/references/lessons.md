@@ -6,6 +6,7 @@
 - White sparkles on walls: a zero-length direction in the shader. Give it a fallback.
 - Bright, simple trees next to detailed ones look foreign. Same dark greens everywhere.
 - Water seen from straight above showed square blocks. Ripples now fade out when looking down.
+- Cars drawn as flat patches looked like lights on the road. Give them a body, a cabin, wheels and their real height, or leave the road empty. See `accuracy.md`.
 - Bridges and flyovers crossing a close view: those on land within 2.9 units of a monument are skipped.
 
 **Movement**

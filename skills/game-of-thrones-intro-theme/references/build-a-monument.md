@@ -23,6 +23,7 @@ export default ({R,V,T,bx,lat,quads,tb,tree,bush,hedge,lamp,diya,house,arch}) =>
 - Return `y: (x,z)=>height` for a building on a hill, `lawn: (x,z)=>true/false` for where grass may grow, `lake: [w, d, y]` for water.
 
 ## How to make it look real
+The full check, also for what stands around it, is in `accuracy.md`.
 1. Look at three or more real photos and read the proportions off them. Write down what is assumed.
 2. Use many small pieces. Round building: rings that rise out of each other like a telescope. Ruin: hundreds of short brick columns with ragged tops. Stairs: one step at a time.
 3. Start a piece after whatever holds it up. Slide it far enough down (`d`) that it is hidden before its time.

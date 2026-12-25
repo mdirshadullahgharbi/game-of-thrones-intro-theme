@@ -10,7 +10,7 @@
 |---|---|
 | `title`, `titleLocal` | the name at the end, in capitals and in the local script |
 | `localFont` | font file for the local script. Included: Devanagari (`fonts/deva700.ttf`). For others add an open font such as Noto Serif Bengali or Tamil, bold, one weight |
-| `emblem`, `bands` | leave out for a compass and leaves. `bihar` uses that film's own drawings |
+| `emblem`, `bands` | `"emblem": "emblem.js"` is the place's own symbol, see `emblem.md`. Left out: a compass and leaves. `bihar` uses that film's own drawings |
 | `emblemText`, `emblemFont` | word on the base of the Bihar emblem only |
 | `map.boundary` | a GeoJSON file in the region folder, or `ne:Goa` for a rough public domain outline from Natural Earth. Use the official outline for anything you publish |
 | `map.scatter` | west, south, east, north: the box in which trees and villages are planted |

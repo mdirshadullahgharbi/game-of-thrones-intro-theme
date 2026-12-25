@@ -10,6 +10,8 @@
 - **Everything is drawn in code** (three.js), so there are no video credits to buy and no watermark.
 - **Real maps.** Rivers, bridges, forests, towns and heights come from open data, for any region you name.
 - **Two complete examples** from Bihar, India: ten monuments (105 seconds), and seven famous foods and crafts with people at work (89 seconds). Each has a version under a minute.
+- **Its own symbol for every place** in the opening, with a guide to what the law allows.
+- **An accuracy check** for monuments and background: real photos and measurements, and what cannot look real is left out.
 - **A starter for a new region:** Goa, with stand-in towers where your monuments will go.
 - **The camera rules** of the original titles, measured shot by shot, and a list of mistakes already made so you do not have to.
 

@@ -19,9 +19,9 @@ python film.py beat bihar 14 35 62 --width 640
 The last line draws three test pictures into `work/bihar-full/stills`. Look at them before going on.
 
 ## Steps
-1. **Agree the places.** Ask for the region and 3 to 10 places. Research which places the official tourism site and the UNESCO list promote, spread them over the map, balance communities and kinds of place, and show the list with numbers. Keep the official outline and avoid disputed borders.
+1. **Agree the places.** Ask for the region and 3 to 10 places. Research which places the official tourism site and the UNESCO list promote, spread them over the map, balance communities and kinds of place, and show the list with numbers. Look up the emblem of the place too and choose the symbol for the opening: read `references/emblem.md`. Keep the official outline and avoid disputed borders.
 2. **Set up the region.** Read `references/new-region.md`. Write `region.json`, run `python tools/make_region.py <name>`, look at the flat map it makes, then draw test pictures. Places without a monument yet get a stand-in tower, so the whole film can be watched early.
-3. **Build the monuments.** Read `references/build-a-monument.md`. Collect three or more real photos of each first. Build one, show it, then do the rest. For food, crafts or people at work, read `references/people-and-products.md` too.
+3. **Build the monuments.** Read `references/build-a-monument.md`. Read `references/accuracy.md` too: it covers the background as well. Collect three or more real photos of each monument first. Build one, compare it with the photos side by side, show it, then do the rest. For food, crafts or people at work, read `references/people-and-products.md` too.
 4. **Set the timing.** Read `references/music-and-timing.md`. Arrivals and cuts sit on whole beats.
 5. **Show a short test**: the opening and the first two places. Drawing the whole film takes hours, so get a yes first.
    `python film.py draw <name> --from 0 --to 825`, or a quick draft of everything with `--width 640 --work work/draft`.
@@ -41,11 +41,15 @@ Measured on the original titles (`references/camera-study.md`):
 7. The camera never stands still, and something is always growing.
 8. Dark, warm, low color, soft dark edges, a thin zone of sharpness, real motion blur.
 9. A place name lies on the ground at its own place and comes into view when the camera arrives there. It never appears while the last place is still being left, and never slides along with the camera.
+10. Accurate and realistic, or left out. This covers every element, also cars, boats, houses and trees far in the background. The monument in focus is as exact as its photos and published measurements allow. Anything that looks grossly wrong is removed.
+11. Every place opens and ends with its own symbol. Use the official emblem only if the law clearly allows it; otherwise make an original sculpture of a similar symbol, such as a falcon for Dubai, peepal leaves for Bihar or a lion's face for Delhi.
 
 ## Check before handing over
 - `film.py check` lists only planned cuts.
 - Every name is right in both scripts, checked against an official source or a native speaker.
-- The outline is the official one, and each monument looks like itself. Say which parts are assumed.
+- The outline is the official one. Each monument was compared with real photos side by side. Say which parts are assumed.
+- The background was looked at in full size: nothing flat, floating, wrongly sized or foreign to the place. What could not be made right was removed.
+- The symbol is allowed or our own, and does not look like an official seal.
 - Each place name sits still on its own spot of the map and can be read before the first cut.
 - Religious places are shown with respect. People are shown working with dignity.
 - Claims on screen, such as a GI tag, are checked in the official register.
