@@ -11,7 +11,7 @@
   "cities": {"Panaji": [73.8278, 15.4909], "Margao": [73.9862, 15.2832]}
  },
  "films": {
-  "full": {"route": ["oldgoa", "tambdi"], "title_beat": 32, "arrive": [13, 22], "stay": [3.4, 4], "frames": 1100}
+  "full": {"route": ["oldgoa", "tambdi"], "badge_beats": 4, "build": [0, 2.6], "title_beat": 27, "arrive": [9, 17], "stay": [5, 5], "frames": 960}
  },
  "places": {
   "oldgoa": {"name": "OLD GOA", "local": "ओल्ड गोवा", "caption": "Basilica of Bom Jesus", "stop": "Old Goa", "lon": 73.9116, "lat": 15.5009},

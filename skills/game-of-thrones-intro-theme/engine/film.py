@@ -45,7 +45,7 @@ elif o.job=='draw':
 elif o.job=='check':
     import check_cuts;check_cuts.run(WK/'frames',o.a,o.b or N,FM,RG)
 else:
-    import compose;node('names.js',LN=str(math.ceil(B(FM['title_beat'])*24)),LO=str(WK/'names.json'))
+    import compose;node('names.js',LN=str(math.ceil(B(FM['title_beat'])*24)),LO=str(WK/'names.json'),FI=str(min(200,int(B(FM.get('badge_beats',8))*24))))
     miss=[i for i in range(N) if not (WK/'frames'/f's1_{i:04d}.jpg').exists()]
     if miss:sys.exit(f'{len(miss)} frames are not drawn yet, first {miss[0]}: run "draw" first')
     one,n=compose.setup(ENG,o.region,o.film,WK);v=WK/'video.mp4'

@@ -19,10 +19,10 @@ a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescri
 a.add_argument('job',choices=['map','letters','beat','draw','check','finish']);a.add_argument('city');a.add_argument('at',nargs='*',type=float)
 a.add_argument('--film',default='full',choices=['full','short']);a.add_argument('--work');a.add_argument('--width',type=int);a.add_argument('--workers',type=int,default=3)
 a.add_argument('--from',dest='a',type=int,default=0);a.add_argument('--to',dest='b',type=int);a.add_argument('--audio');o=a.parse_args()
-CITY=ENG/o.city;C=json.load(open(CITY/'city.json',encoding='utf8'));N=C['frames'];B=lambda k:C['beats']['first']+C['beats']['seconds']*k
+CITY=ENG/o.city;C=json.load(open(CITY/'city.json',encoding='utf8'));N=C['frames'];import compose;B,BACK=compose.beats(C)
 WK=pathlib.Path(o.work or ENG/'work'/o.city).resolve();F=WK/'frames'
 def node(*args,**env):
-    e=dict(os.environ,Q=C['draw'],**env);e.setdefault('NODE_PATH',str(ENG/'node_modules'))
+    e=dict(os.environ,Q=C['draw']+f"&opening={C.get('opening',8)}",**env);e.setdefault('NODE_PATH',str(ENG/'node_modules'))
     if subprocess.run(['node',str(ENG/'tools/draw.js'),*map(str,args)],env=e).returncode:sys.exit('drawing failed')
 if o.job in('map','letters'):
     import letters
@@ -59,15 +59,14 @@ elif o.job=='check':
     print('missing frames:',sum(x is None for x in X));D=[None if x is None or y is None else float(cv2.absdiff(x,y).mean()) for x,y in zip(X,X[1:])];left=[c for c in C['cuts'] if o.a<B(c)*24<(o.b or N)]
     for k in range(1,len(D)-1):
         if None in D[k-1:k+2]:continue
-        n=k+1+o.a;b=(n/24-C['beats']['first'])/C['beats']['seconds'];jump=D[k]>1.8*max(D[k-1],D[k+1],.6);plan=[c for c in left if abs(b-c)<.05]
+        n=k+1+o.a;b=BACK(n/24);jump=D[k]>1.8*max(D[k-1],D[k+1],.6);plan=[c for c in left if abs(b-c)<.05]
         if jump and plan:left.remove(plan[0])
         elif jump and not any(abs(b-c)<.05 for c in C['cuts']):print(f'unplanned jump at frame {n}, beat {b:.2f}: {D[k]:.1f}')
     print('planned cuts that show no jump:',left)
 else:
-    import compose
     IDX,_=compose.film(C,o.film);need={i for i in IDX};miss=[i for i in sorted(need) if not (F/f'{i:04d}.jpg').exists()]
     if miss:sys.exit(f'{len(miss)} frames are not drawn yet, first {miss[0]}: run "draw" first')
-    node('names',o.city,WK/'names.json',LAST=str(math.ceil(B(C['cuts'][-1])*24)));one,n=compose.setup(CITY,C,o.film,WK);s='' if o.film=='full' else '_short';v=WK/f'video{s}.mp4'
+    node('names',o.city,WK/'names.json',LAST=str(math.ceil(B(C['cuts'][-1])*24)),FIRST=str(max(0,int(B(8)*24)+15)));one,n=compose.setup(CITY,C,o.film,WK);s='' if o.film=='full' else '_short';v=WK/f'video{s}.mp4'
     if compose.encode(one,n,v):sys.exit('ffmpeg failed')
     X='-c:v libx264 -preset medium -crf 20 -maxrate 16M -bufsize 30M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart'.split()
     subprocess.run(['ffmpeg','-v','error','-y','-i',v,'-an','-vf','transpose=1',*X,WK/f'sideways{s}.mp4'],check=True)

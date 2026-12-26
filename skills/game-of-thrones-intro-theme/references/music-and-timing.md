@@ -15,11 +15,13 @@ print('beat', lag[ok][ac[ok].argmax()], 's; first hits', hits[:6])
 
 ## A film
 ```
-"full": {"route": ["a", "b"], "arrive": [13, 22], "stay": [3.4, 4], "title_beat": 32, "frames": 1100}
+"full": {"route": ["a", "b"], "badge_beats": 4, "build": [0, 2.6], "arrive": [9, 17], "stay": [5, 5], "title_beat": 27, "frames": 960}
 ```
-- Beats 0 to 8 sphere, 8 to 10 whole map, 10 and 11 the glass, then the dive. The first `arrive` is 13.
-- `arrive`: whole beats. `stay`: beats before pulling away, 3.4 for one cut view, 4.8 to 5 for two.
-- Between leaving and the next arrival: 2 to 3 beats, also for far places. Fly higher and faster instead of longer. The `bihar` film still has flights of 4 to 5 beats; viewers of a later film found that too long. Never more than 2 beats without anything to recognise.
+- `badge_beats`: how long the sphere with the symbol lasts. **Use 4: the symbol has left the picture after about 4 seconds.** Then the whole map until beat 6, the glass at 6 and 7, the dive, and the first `arrive` is 9. Left out, it is 8 and everything comes 4 beats later (first `arrive` 13), as in the films `bihar` and `famous-bihar`; that opening felt too long to a viewer later.
+- `build`: `[beats before the arrival at which the first part rises, beats until the last part]`. **Use `[0, 2.6]`: the camera comes down on the empty spot with its name, then the building starts from zero.** Left out, it is `[1.6, 5.3]`, and walls already stand when the camera lands.
+- `arrive`: whole beats. `stay`: beats before pulling away. At least 5, so that the whole sequence fits: empty spot, building from zero, finished front, zoom out (`film-check.md`).
+- If the beats do not suffice, take out a place or show it only from the air. Do not shorten the others.
+- Between leaving and the next arrival: about 2 beats, from 1.5 to 3, also for far places. Less looks like a sudden jump, more is boring. Fly higher and faster instead of longer. The `bihar` film still has flights of 4 to 5 beats; viewers of a later film found that too long. Never more than 2 beats without anything to recognise.
 - The camera needs about 5 beats to pull out to the whole map: `title_beat` = last `arrive` + `stay` + 5.
 - `fade`: `[beats after the title, length]` of the fade to black. `end_line`: one line under the title, `{"local": "...", "text": "...", "beat": 3.3}`.
 - To start the film later in a track, change `first_beat`. `famous-bihar` uses -0.1545, because its song starts 8 seconds in.

@@ -2,7 +2,7 @@
 
 The films of this skill are drawn with three.js. Blender (free, with a graphics card) gives more real light, metal, fur and mist. It is an option, not a finished second engine.
 
-**What does not exist in Blender yet:** the map, the sphere with its bands, and the flights from place to place. No Blender code is included here. Only single shots were built and compared: one bridge in the morning, a tiger's face, a clockwork still.
+**State in December 2026:** single shots were built and compared first: one bridge in the morning, a tiger's face, a clockwork still. Since then a complete film of 90 seconds, with map, sphere and flights, has been drawn in Blender on the laptop below. It is still being revised, so no Blender code is included here. Expect to build map, sphere and flights yourself.
 
 ## Measured, December 2026
 Laptop with RTX 4050 (6 GB), Blender 5.3.0, Cycles with OptiX, Open Image Denoise.
@@ -22,7 +22,10 @@ Sky and light were set separately for the two, so the difference in looks is not
 - Always make the same short shot in both first, let the person choose, and give the time for the whole film.
 - Do not mix both in one film, except in the opening and ending: a change of light and lens inside the journey looks foreign.
 
-## Lessons from the test
+## Lessons
+- Draw a small moving preview of the whole film and get a yes before the long drawing. One full drawing takes half a day with corrections, and two were sent back.
+- A change of light, haze or lens between two scenes must be blended over at least half a second. Switched in one picture it shows as a flash or a sudden blur; `film_check.py` finds both.
+- Give the computer a rest between long drawings, and tell the person before a long drawing starts on their machine.
 - Keep the number of copies constant and shrink parts that have not started. If copies appear between two pictures, motion blur draws ghosts.
 - Flat brass is dull until a soft rectangular light stands opposite the camera.
 - Make the hour of the day one setting that changes sun, sky, mist and lamps together (`city-film.md` has the table).

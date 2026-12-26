@@ -34,5 +34,6 @@
 
 **Process**
 - A finished film was sent out with a missing front, a half-built porch, one monument shown twice and a promised park that never appeared. Everything had been "checked", but never the film itself from the first to the last frame. Now `film-check.md` is done on a small preview and again on the final file.
+- The next version of the same film was sent back too: with travel cut to under a second it jumped to the next place, and to finish in time the buildings had started before the camera was there. Correcting one fault to the extreme makes the opposite one. Save time by leaving out a place, never by cutting the sequence of a stop.
 - Show one place before drawing everything. Send a sheet of test pictures when the long drawing starts: late wishes then cost little.
 - Write names in both scripts early and have them checked.

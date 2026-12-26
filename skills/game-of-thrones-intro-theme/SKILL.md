@@ -35,9 +35,9 @@ If something looks wrong, read `references/lessons.md` first: most mistakes have
 
 ## Rules of the style
 Measured on the original titles (`references/camera-study.md`):
-1. The sphere hangs above the map from the first frame. The camera slides sideways off it and focus passes down to the map. Never lift the sphere away and then show the map.
+1. The sphere hangs above the map from the first frame and has left the picture after 3 to 4 seconds. The camera slides sideways off it and focus passes down to the map. Never lift the sphere away and then show the map.
 2. From the map to the first city, a round glass sweeps past twice; behind it the map is far closer. Never one long zoom from map to monument.
-3. A city: dive straight down, cut to a low view while it rises, a second view if the place deserves it, cut to the finished view, pull out, fly.
+3. Every stop follows one sequence: travel, come down on the empty spot where the name lies, build from zero, finished front view, zoom out, travel on. Nothing of the building stands when the camera arrives. A large site, such as a park, is also seen whole from the air.
 4. Cuts happen only inside a city, on a whole beat, and each close view lasts two beats. A flight is never cut.
 5. One world. Buildings, ground, trees, light and lens blur are drawn together. Do not put video clips or photos into the scene: they bring their own light and look foreign.
 6. Monuments are tiny on the whole map and fill the picture in the close views.
@@ -48,11 +48,11 @@ Measured on the original titles (`references/camera-study.md`):
 11. Every place opens and ends with its own symbol. Use the official emblem only if the law clearly allows it; otherwise make an original sculpture of a similar symbol, such as a falcon for Dubai, peepal leaves for Bihar or a lion's face for Delhi. An animal must look like the real one: measure the spacing of eyes, nose and muzzle on real photos first (`references/emblem.md`).
 12. The light matches the time of day at each stop: sunrise, morning, midday, afternoon, golden late afternoon, sunset or night. The stops run through one day in order, and the light changes during the flights, never at a cut. The table is in `references/city-film.md`.
 13. Extreme close-ups of turning clockwork are for a few seconds at the very start and end only.
-14. Travel is short: at most 3 beats from one place to the next, never more than 2 without anything to recognise. Far places: climb high and cross fast, do not fly longer. True distance may give way here.
-15. Each place has one visit without a break. It is finished, with its front in full view for at least 2 beats, before the camera leaves. Nothing else is cut in between, and it does not come back. If there is no room, leave out a place.
+14. Travel is seen but short: about 2 beats from one place to the next, at least 1.5 and at most 3, also after a special scene such as a tunnel. Never more than 2 beats without anything to recognise. Far places: climb high and cross fast, do not fly longer. True distance may give way here.
+15. Each place has one visit without a break. It is finished, with its front in full view for at least 2 beats, before the camera leaves. Nothing else is cut in between, and it does not come back. If there is no room, leave out a place or show it only from the air; never shorten the sequence of the others. A full stop with its journey takes 7 to 9 beats, so 90 seconds hold about seven.
 
 ## Check before handing over
-- `film_check.py verdict` says PASS for the final file, or the faults left are named: every promised place seen, every front shown, every building finished, no place twice, no long travel, no name missing, no flash.
+- `film_check.py verdict` says PASS for the final file, or the faults left are named: every promised place seen, every front shown, every building finished, no place twice, every building started from zero, travel neither long nor missing, the symbol gone after 4 seconds, no name missing, no flash or sudden blur.
 - `film.py check` lists only planned cuts.
 - Every name is right in both scripts, checked against an official source or a native speaker.
 - The outline is the official one. Each monument was compared with real photos side by side. Say which parts are assumed.
@@ -66,7 +66,7 @@ Measured on the original titles (`references/camera-study.md`):
 - Tell the person what they may not use: the show's music, logos, sigils and title font belong to their owners.
 
 ## Blender, only as an option
-three.js is the method of this skill. Offer Blender when the person wants the most real light, metal or fur and has a graphics card. Say plainly what it costs: about 6.4 seconds per picture on an RTX 4050 laptop against about 0.8, so about 3.5 hours for 2,000 pictures, and that the map, the sphere and the flights do not exist in Blender yet. Read `references/blender.md` and make one short shot in both before deciding.
+three.js is the method of this skill. Offer Blender when the person wants the most real light, metal or fur and has a graphics card. Say plainly what it costs: about 6.4 seconds per picture on an RTX 4050 laptop against about 0.8, so about 3.5 hours for 2,000 pictures, and that the map, the sphere and the flights have to be built for it; no Blender code is included. Read `references/blender.md` and make one short shot in both before deciding.
 
 ## Music
 No music is included. The film is silent and timed to a steady beat. See `references/music-and-timing.md` for matching a track the person has the right to use.

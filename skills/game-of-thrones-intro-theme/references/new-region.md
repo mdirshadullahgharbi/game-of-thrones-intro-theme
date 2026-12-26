@@ -3,7 +3,7 @@
 1. Make `engine/regions/<name>/region.json`. Start from `regions/goa/region.json`; `regions/bihar/region.json` shows every option.
 2. `python tools/make_region.py <name>` downloads the map and writes `world.json`, `height.bin`, `mask.png`, `urban.png`, `glyphs.json`. A small state took under a minute; a large one takes longer. Downloads stay in `data-cache/`.
 3. Look at `data-cache/<name>/check.jpg`: outline yellow, water blue, bridges red, places white circles. Read the messages: places outside the outline, places moved off the water, places too close together.
-4. `python film.py beat <name> 9 13.5 15.5 --width 640`: the whole map, then the first place.
+4. `python film.py beat <name> 5 8.7 12.5 --width 640`: the whole map, the empty spot of the first place, the finished building (with `badge_beats` 4 and the first arrival at 9).
 
 ## region.json
 | Field | Meaning |
@@ -25,7 +25,7 @@
 | `labelOffsets`, `hideLabels`, `riverLabels`, `riverLabelGap`, `bridges` | fine tuning, see `bihar` and `famous-bihar` |
 | `places` | see below |
 | `via` | points the flight passes, `"from>to": [[lon, lat], ...]`. Use it to follow a river or a coast |
-| `films` | one or more versions: `route`, `arrive`, `stay`, `title_beat`, `frames`. See `music-and-timing.md` |
+| `films` | one or more versions: `route`, `arrive`, `stay`, `title_beat`, `frames`, `badge_beats`, `build`. See `music-and-timing.md` |
 
 ## One place
 ```

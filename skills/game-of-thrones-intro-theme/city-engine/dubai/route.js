@@ -31,7 +31,9 @@ const PATH=(b,seg)=>{let i=0;while(i<NP-1&&b>=PS[i+1].a)i++;const ins=[IN[PS[i].
  if(b<12&&seg===0||b<LN[0]&&seg===undefined){const k=(b-8.2)/4;return{b,x:MAP[0],z:MAP[1],y:0,d:MAP[2]*(1-.2*E((b-8)/3.4)),p:MAP[3],w:MAP[4],sa:62,el:34,m:0,ins,map:1}}
  if(b<12&&seg===1||b<LN[1]&&seg===undefined){const k=(b-9.7)/1.6;return{b,x:mix(-20,-23,k),z:mix(30,36,k),y:0,d:mix(150,118,k),p:mix(76,72,k),w:mix(42,34,k),sa:62,el:34,m:0,ins,map:1}}
  for(const s of PS)if(b>=s.a&&b<s.e){let n=0,b1=s.a;while(b>=b1+s.L[n]-1e-6&&n<s.L.length-1)b1+=s.L[n++];const k=(b-b1)/s.L[n],[P,Q]=V[s.k].sh[n],a=prep(b,P),c=prep(b,Q,P[5]);c[7]=un(c[7],a[7]);const e=k*.8+.2*E(k),q=a.map((x,j)=>j?mix(x,c[j],e):b);const o={ins,cut:1,ap:s.k=='bk'?(n?.15:1):P[3]>2?2.2:4,roll:s.k=='palm'&&n==0?0:(n%2?-.02:.018)*(1-k)};if(s.k=='baa'||s.k=='bk')o.mir=1;if(s.k=='mall'&&n==0)o.aq=cl((b-s.a+.25)/1.3,.01,1);return out(q,b,o)}
- for(const s of segs)if(b>=s.b0-1.2&&b<=s.b1+1e-6){const o={ins};if(b>=74)o.ap=.15;if(b>=20&&b<21.9)o.mir=1-E((b-20.2)/1.7);if(b>=74&&b<75.2)o.mir=1-E((b-74.1)/1.1);return out(s.at(b),b,o)}
+ for(const s of segs)if(b>=s.b0-1.2&&b<=s.b1+1e-6){const o={ins};if(b>=74)o.ap=.15;if(b>=20&&b<21.9)o.mir=1-E((b-20.2)/1.7);if(b>=74&&b<75.2)o.mir=1-E((b-74.1)/1.1);const q=s.at(b);
+  // leaving the frame and the mall: the lens opens from the place setting to the flight setting over .6 beat, not in one picture
+  for(const p of PS)if((p.k=='frame'||p.k=='mall')&&b>=p.e&&b<p.e+.6)o.ap=mix(2.2,mix(7,0,E((Math.exp(q[4])-20)/40)),E((b-p.e)/.6));return out(q,b,o)}
  return out(segs[segs.length-1].at(TB),b,{ins})};
 // ---- when each building rises: when the camera's circle of attention first reaches it; around a stop, ring by ring
 const FR=[];for(let b=11;b<TB-.4;b+=.2){const q=PATH(b);if(q.aq)continue;FR.push([b,q.x,q.z,Math.min(q.d,75)])}

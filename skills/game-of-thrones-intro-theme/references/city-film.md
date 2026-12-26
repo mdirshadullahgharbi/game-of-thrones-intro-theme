@@ -41,6 +41,12 @@ Run `map`, then `letters` after a change of the title only. A camera view is `[x
 
 Build and show one place first. Then the opening and two places as a short test. Then the rest.
 
+### A new film starts differently from the two examples
+Both examples are kept as they were approved. For a new film change these three things in the copied folder:
+- **Symbol 4 seconds:** write `"opening": 4` into `city.json`. The opening then plays twice as fast and everything after it comes 4 beats earlier. The beats in `city.json` and `route.js` keep their numbers (first arrival 13), only the film gets 4 beats shorter: add them to the stops, or lower `frames` by 102. The beats under `"short"` count from the start of the finished film.
+- **Build from zero:** in `marks.js` each place has a time by which it starts before the arrival (`pre` in `dubai`, `PL` in `delhi`) and a length. Set the start to 0 and shorten the length to 2 or 3 beats, so that the camera lands on the empty spot with its name.
+- **Travel about 2 beats** between the end of one stop and the next arrival, never under 1.5.
+
 ## Light follows the time of day
 A film tells one day. Give every stop its hour, in order, and let the light change during the flights, never at a cut.
 
@@ -68,7 +74,7 @@ A film tells one day. Give every stop its hour, in order, and let the light chan
 ## Lessons
 - Look at the finished landmark fully in view, then hold. Irregular close-ups of parts were rejected.
 - Let the camera settle about 0.6 beat before the first cut, so the name on the ground can be read.
-- True scale makes long flights. Climb at once, cross high and fast, drop onto the next place; at most 3 beats, see `film-check.md`.
+- True scale makes long flights. Climb at once, cross high and fast, drop onto the next place; from 1.5 to 3 beats, see `film-check.md`.
 - Draw the whole film small, go through `film-check.md`, and run `check` **before** the long drawing. It finds houses that rise in front of the camera (make them rise after the shot, `buildAt` in `route.js`) and reflections that switch off at once (fade them).
 - `check` on `dubai` reports one small jump at beat 16.3: the brass gear dips under the sea there. It is in the original film too.
 - City tiles must switch on far away. At 34 units they popped into low views; 72 works.

@@ -6,6 +6,10 @@ font=lambda n,s:ImageFont.truetype(str(FONTS/n),s)
 def spaced(d,x,y,t,f,gap,fill=255):
     for c in t:d.text((x,y),c,font=f,fill=fill,anchor='lm');x+=f.getlength(c)+gap
     return x
+def beats(C):
+    """film time of a beat, and back. "opening" in city.json: how many beats the opening lasts (8 if left out). All other beats keep their numbers and simply come earlier"""
+    f0,bs,op=C['beats']['first'],C['beats']['seconds'],C.get('opening',8)
+    return (lambda k:f0+bs*(k-8+op if k>=8 else k*op/8)),(lambda t:(lambda b:b+8-op if b>=op else b*8/op)((t-f0)/bs))
 def film(C,which):
     """numbers of the drawn pictures, in the order in which the film shows them"""
     n=C['frames'];f0,bs=C['beats']['first'],C['beats']['seconds'];up=lambda b:math.ceil((f0+bs*b)*24-1e-6)
@@ -18,7 +22,7 @@ def film(C,which):
             s=round(a-at);z=at+b-a;P.append(range(up(at)+round(s*bs*24) if at else round(s*bs*24),min(n,up(z)+round(s*bs*24))));at=z
     return [i for p in P for i in p],[p[-1]+1 for p in P]
 def setup(CITY,C,which,WK):
-    f0,bs=C['beats']['first'],C['beats']['seconds'];B=lambda k:f0+bs*k;LO=C['local'];IDX,ENDS=film(C,which);N=len(IDX);F=WK/'frames'
+    B,BACK=beats(C);L0=int(B(8)*24);LO=C['local'];IDX,ENDS=film(C,which);N=len(IDX);F=WK/'frames'
     CP=[(p['arrive']+p['caption'][0],p['arrive']+p['caption'][1],p) for p in C['places']]+[(p['at'],p['until'],p) for p in C.get('more_captions',[])]
     CAPS=[]
     for a,b,p in CP:
@@ -51,9 +55,9 @@ def setup(CITY,C,which,WK):
         for j in joins:
             if BL and abs(n-j+.5)<BL:   # soft change between two parts of the short film
                 k=(n-j+BL)/(2*BL);k=k*k*(3-2*k);f=cv2.addWeighted(load(IDX[j]+n-j),k,load(IDX[j-1]+n-j+1),1-k,0)
-        if 200<=i<217:k=(i-199)/18;k=k*k*(3-2*k);f=cv2.addWeighted(f,k,load(199),1-k,0)   # light on the whole map comes in over 0.7 s
+        if L0<=i<L0+17:k=(i-L0+1)/18;k=k*k*(3-2*k);f=cv2.addWeighted(f,k,load(L0-1),1-k,0)   # light on the whole map comes in over 0.7 s
         if LT:
-            b=(t-f0)/bs;k=max(0,min(1,(b-LT[0])/(LT[1]-LT[0]),(LT[3]-b)/(LT[3]-LT[2])))
+            b=BACK(t);k=max(0,min(1,(b-LT[0])/(LT[1]-LT[0]),(LT[3]-b)/(LT[3]-LT[2])))
             if k:f=cv2.LUT(f,np.uint8(255*(np.arange(256)/255)**(1/(1+LT[4]*k*k*(3-2*k)))+.5))
         f=cv2.LUT(cv2.addWeighted(f,1.25,cv2.GaussianBlur(f,(0,0),1.4),-.25,0),LUT)
         for a,b,c,s in CAPS:

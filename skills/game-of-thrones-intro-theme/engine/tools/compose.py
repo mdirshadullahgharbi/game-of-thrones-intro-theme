@@ -37,7 +37,7 @@ def setup(eng,region,film,work):
             for c in m[0]:d.text((x,78),c,font=fE,fill=255,anchor='lm');x+=fE.getlength(c)+sp
             d.text((PW/2,168),m[1],font=fH,fill=255,anchor='mm')
             al=np.asarray(im,np.float32)/255;sh=np.clip(cv2.GaussianBlur(al,(0,0),13)*2.2,0,.75);i=e-1
-            lo=B(11) if k==0 else B(AS[k-1]+PER[k-1]+.4*(a-AS[k-1]-PER[k-1]))   # not before 40% of the flight
+            lo=B(3+FM.get('badge_beats',8)) if k==0 else B(AS[k-1]+PER[k-1]+.4*(a-AS[k-1]-PER[k-1]))   # not before 40% of the flight
             while i/24>lo and all(c[2]>.3 for c in J[i][k]) and np.mean([c[1] for c in J[i][k]])>30:i-=1   # back to the moment the spot comes into the picture
             for n in range(i+1,e):out[n]=(al,sh,np.float32([c[:2] for c in J[n][k]]),min(1,(n-i)/5))
             print(m[0],'comes into view at beat %.2f, %.2f s before the first close view'%(((i+1)/24-T0)/BT,(e-i-1)/24))
@@ -54,7 +54,7 @@ def setup(eng,region,film,work):
         for c in e:d.text((x,46),c,font=fe,fill=255,anchor='lm');x+=fe.getlength(c)+1.5
         a=np.asarray(im,np.float32)/255;return a[...,None],np.clip(cv2.GaussianBlur(a,(0,0),9)*1.8,0,.8)[...,None]
     EQ=FM.get('end_line');EL=endline(EQ) if EQ else None;EB=B(FM['title_beat']+EQ.get('beat',3.3)) if EQ else 0;EY=918
-    LB=labels();D0=int(B(8)*24)
+    LB=labels();D0=int(B(FM.get('badge_beats',8))*24)
     def rd(i):f=cv2.imread(str(work/'frames'/('s1_%04d.jpg'%i)));return f if f.shape[1]==W else cv2.resize(f,(W,H),interpolation=cv2.INTER_CUBIC)
     def one(i):
         f=rd(i);t=i/24
