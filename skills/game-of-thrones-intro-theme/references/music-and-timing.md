@@ -19,7 +19,7 @@ print('beat', lag[ok][ac[ok].argmax()], 's; first hits', hits[:6])
 ```
 - Beats 0 to 8 sphere, 8 to 10 whole map, 10 and 11 the glass, then the dive. The first `arrive` is 13.
 - `arrive`: whole beats. `stay`: beats before pulling away, 3.4 for one cut view, 4.8 to 5 for two.
-- Between leaving and the next arrival: 2.5 to 3 beats for near places, 4 to 5 for far ones.
+- Between leaving and the next arrival: 2 to 3 beats, also for far places. Fly higher and faster instead of longer. The `bihar` film still has flights of 4 to 5 beats; viewers of a later film found that too long. Never more than 2 beats without anything to recognise.
 - The camera needs about 5 beats to pull out to the whole map: `title_beat` = last `arrive` + `stay` + 5.
 - `fade`: `[beats after the title, length]` of the fade to black. `end_line`: one line under the title, `{"local": "...", "text": "...", "beat": 3.3}`.
 - To start the film later in a track, change `first_beat`. `famous-bihar` uses -0.1545, because its song starts 8 seconds in.

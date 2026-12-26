@@ -68,7 +68,8 @@ A film tells one day. Give every stop its hour, in order, and let the light chan
 ## Lessons
 - Look at the finished landmark fully in view, then hold. Irregular close-ups of parts were rejected.
 - Let the camera settle about 0.6 beat before the first cut, so the name on the ground can be read.
-- Draw the whole film small and run `check` **before** the long drawing. It finds houses that rise in front of the camera (make them rise after the shot, `buildAt` in `route.js`) and reflections that switch off at once (fade them).
+- True scale makes long flights. Climb at once, cross high and fast, drop onto the next place; at most 3 beats, see `film-check.md`.
+- Draw the whole film small, go through `film-check.md`, and run `check` **before** the long drawing. It finds houses that rise in front of the camera (make them rise after the shot, `buildAt` in `route.js`) and reflections that switch off at once (fade them).
 - `check` on `dubai` reports one small jump at beat 16.3: the brass gear dips under the sea there. It is in the original film too.
 - City tiles must switch on far away. At 34 units they popped into low views; 72 works.
 - Many mapped buildings have no height: in Delhi all but about 1,000 of 367,000. The script assumes one by type. Set the neighbours of every landmark by hand from photos.

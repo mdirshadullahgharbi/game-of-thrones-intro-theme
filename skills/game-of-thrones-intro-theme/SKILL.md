@@ -21,14 +21,15 @@ python film.py beat bihar 14 35 62 --width 640
 The last line draws three test pictures into `work/bihar-full/stills`. Look at them before going on.
 
 ## Steps
-1. **Agree the places.** Ask for the region and 3 to 10 places. Research which places the official tourism site and the UNESCO list promote, spread them over the map, balance communities and kinds of place, and show the list with numbers. Look up the emblem of the place too and choose the symbol for the opening: read `references/emblem.md`. Keep the official outline and avoid disputed borders.
+1. **Agree the places.** Ask for the region and 3 to 10 places. Write the agreed list down: every place on it must be seen in the film. Research which places the official tourism site and the UNESCO list promote, spread them over the map, balance communities and kinds of place, and show the list with numbers. Look up the emblem of the place too and choose the symbol for the opening: read `references/emblem.md`. Keep the official outline and avoid disputed borders.
 2. **Set up the region.** Read `references/new-region.md`. Write `region.json`, run `python tools/make_region.py <name>`, look at the flat map it makes, then draw test pictures. Places without a monument yet get a stand-in tower, so the whole film can be watched early.
 3. **Build the monuments.** Read `references/build-a-monument.md`. Read `references/accuracy.md` too: it covers the background as well. Collect three or more real photos of each monument first. Build one, compare it with the photos side by side, show it, then do the rest. For food, crafts or people at work, read `references/people-and-products.md` too.
 4. **Set the timing.** Read `references/music-and-timing.md`. Arrivals and cuts sit on whole beats.
 5. **Show a short test**: the opening and the first two places. Drawing the whole film takes hours, so get a yes first.
    `python film.py draw <name> --from 0 --to 825`, or a quick draft of everything with `--width 640 --work work/draft`.
-6. **Draw and finish.** `python film.py draw <name>`, then `check`, then `finish`. `finish` makes `video.mp4` (wide) and `sideways.mp4` (the same picture turned to fill a phone).
-7. **Check** the list below, and hand over the files with the map credit line.
+6. **Check the whole film small, before the long drawing.** Read `references/film-check.md`. Fill in its checklist for each monument, draw everything small, and go through the preview frame by frame with `film-check/film_check.py`.
+7. **Draw and finish.** `python film.py draw <name>`, then `check`, then `finish`. `finish` makes `video.mp4` (wide) and `sideways.mp4` (the same picture turned to fill a phone).
+8. **Check the finished file frame by frame** in the same way, and every other version of it. Then go through the list below, and hand over the files with the map credit line.
 
 If something looks wrong, read `references/lessons.md` first: most mistakes have been made already.
 
@@ -47,8 +48,11 @@ Measured on the original titles (`references/camera-study.md`):
 11. Every place opens and ends with its own symbol. Use the official emblem only if the law clearly allows it; otherwise make an original sculpture of a similar symbol, such as a falcon for Dubai, peepal leaves for Bihar or a lion's face for Delhi. An animal must look like the real one: measure the spacing of eyes, nose and muzzle on real photos first (`references/emblem.md`).
 12. The light matches the time of day at each stop: sunrise, morning, midday, afternoon, golden late afternoon, sunset or night. The stops run through one day in order, and the light changes during the flights, never at a cut. The table is in `references/city-film.md`.
 13. Extreme close-ups of turning clockwork are for a few seconds at the very start and end only.
+14. Travel is short: at most 3 beats from one place to the next, never more than 2 without anything to recognise. Far places: climb high and cross fast, do not fly longer. True distance may give way here.
+15. Each place has one visit without a break. It is finished, with its front in full view for at least 2 beats, before the camera leaves. Nothing else is cut in between, and it does not come back. If there is no room, leave out a place.
 
 ## Check before handing over
+- `film_check.py verdict` says PASS for the final file, or the faults left are named: every promised place seen, every front shown, every building finished, no place twice, no long travel.
 - `film.py check` lists only planned cuts.
 - Every name is right in both scripts, checked against an official source or a native speaker.
 - The outline is the official one. Each monument was compared with real photos side by side. Say which parts are assumed.

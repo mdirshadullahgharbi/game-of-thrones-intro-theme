@@ -33,5 +33,6 @@
 - `film.py check` lists every sudden change of picture. Anything that is not a planned cut is a jump to fix.
 
 **Process**
+- A finished film was sent out with a missing front, a half-built porch, one monument shown twice and a promised park that never appeared. Everything had been "checked", but never the film itself from the first to the last frame. Now `film-check.md` is done on a small preview and again on the final file.
 - Show one place before drawing everything. Send a sheet of test pictures when the long drawing starts: late wishes then cost little.
 - Write names in both scripts early and have them checked.

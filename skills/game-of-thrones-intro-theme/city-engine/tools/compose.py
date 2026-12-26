@@ -51,7 +51,7 @@ def setup(CITY,C,which,WK):
         for j in joins:
             if BL and abs(n-j+.5)<BL:   # soft change between two parts of the short film
                 k=(n-j+BL)/(2*BL);k=k*k*(3-2*k);f=cv2.addWeighted(load(IDX[j]+n-j),k,load(IDX[j-1]+n-j+1),1-k,0)
-        if 201<=i<217:k=(i-200)/17;k=k*k*(3-2*k);f=cv2.addWeighted(f,k,load(200),1-k,0)   # light on the whole map comes in over 0.7 s
+        if 200<=i<217:k=(i-199)/18;k=k*k*(3-2*k);f=cv2.addWeighted(f,k,load(199),1-k,0)   # light on the whole map comes in over 0.7 s
         if LT:
             b=(t-f0)/bs;k=max(0,min(1,(b-LT[0])/(LT[1]-LT[0]),(LT[3]-b)/(LT[3]-LT[2])))
             if k:f=cv2.LUT(f,np.uint8(255*(np.arange(256)/255)**(1/(1+LT[4]*k*k*(3-2*k)))+.5))
