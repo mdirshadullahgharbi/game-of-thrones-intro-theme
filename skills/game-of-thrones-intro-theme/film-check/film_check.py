@@ -19,7 +19,7 @@ def sheets():
     import cv2,numpy as np
     v=cv2.VideoCapture(str(o.file));fps=v.get(cv2.CAP_PROP_FPS)
     if not fps:sys.exit('cannot read '+str(o.file))
-    D,L,S=[],[],[];small=[];last=None;n=0
+    D,L,C=[],[],[];last=None;n=0
     tile=lambda f,w,i:cv2.putText(cv2.resize(f,(w,round(w*f.shape[0]/f.shape[1])),interpolation=cv2.INTER_AREA),f'{i}  {clock(i/fps)}',(5,14),cv2.FONT_HERSHEY_SIMPLEX,.42,(0,255,255),1,cv2.LINE_AA)
     def sheet(T,cols,name):
         T=T+[np.zeros_like(T[0])]*(-len(T)%cols);cv2.imwrite(str(o.out/name),np.vstack([np.hstack(T[i:i+cols]) for i in range(0,len(T),cols)]),[cv2.IMWRITE_JPEG_QUALITY,88])
@@ -27,8 +27,8 @@ def sheets():
     while True:
         ok,f=v.read()
         if not ok:break
-        h=f.shape[0];b=round(h*o.bars);g=cv2.cvtColor(cv2.resize(f[b:h-b],(320,160),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY)
-        D.append(0. if last is None else float(cv2.absdiff(g,last).mean()));L.append(float(g.mean()));S.append(float(cv2.Laplacian(g,cv2.CV_32F).std()));last=g
+        h=f.shape[0];b=round(h*o.bars);s=cv2.resize(f[b:h-b],(320,160),interpolation=cv2.INTER_AREA);g=cv2.cvtColor(s,cv2.COLOR_BGR2GRAY)
+        D.append(0. if last is None else float(cv2.absdiff(g,last).mean()));L.append(float(g.mean()));C.append(cv2.cvtColor(s,cv2.COLOR_BGR2LAB).reshape(-1,3).mean(0));last=g
         if n%o.every==0:page.append(tile(f,384,n))
         if n%round(fps/2)==0:half.append(tile(f,240,n))
         if len(page)==30:sheet(page,5,f'look_{look:02d}.jpg');page=[];look+=1
@@ -46,15 +46,25 @@ def sheets():
                 s=None
         return r
     still=runs(lambda i:i and D[i]<.02,3);dark=runs(lambda i:L[i]<6,round(fps/3))
+    # light or colour of the whole picture turns over within a quarter of a second without a cut: a flash, or a light switched too fast
+    w=max(2,round(fps/4));turn=lambda i:float(np.linalg.norm(C[min(n-1,i+w)]-C[i])) if not any(i<j<=i+w for j in jumps) else 0.
+    fast=[]
+    for x,y in runs(lambda i:i<n-round(fps*1.5) and turn(i)>45,1):
+        if fast and x-fast[-1][1]<=2*w:fast[-1][1]=y+w
+        else:fast.append([x,y+w])
+    T=[]
+    for x,y in fast:
+        for k in np.linspace(max(0,x-2),min(n-1,y+3),10).round().astype(int):v.set(cv2.CAP_PROP_POS_FRAMES,int(k));ok,f=v.read();T.append(tile(f,384,int(k)))
+    for k in range(0,len(T),30):sheet(T[k:k+30],5,f'fast_{k//30}.jpg')
     near=sorted({k for j in jumps for k in range(max(0,j-2),min(n,j+3))});T=[]
     for k in near:v.set(cv2.CAP_PROP_POS_FRAMES,k);ok,f=v.read();T.append(tile(f,384,k))
     for k in range(0,len(T),30):sheet(T[k:k+30],5,f'cuts_{k//30}.jpg')
-    json.dump(dict(film=o.file.name,fps=fps,frames=n,jumps=jumps,still=still,dark=dark),open(o.out/'numbers.json','w'))
+    json.dump(dict(film=o.file.name,fps=fps,frames=n,jumps=jumps,fast=fast,still=still,dark=dark),open(o.out/'numbers.json','w'))
     print(f'{n} frames, {n/fps:.2f} s, every one measured')
     print('sudden changes, each must be a planned cut:',', '.join(f'{j} ({clock(j/fps)})' for j in jumps) or 'none')
-    for name,r in(('picture stands still',still),('nearly black',dark)):
+    for name,r in(('light or colour turns over very fast, a flash?',fast),('picture stands still',still),('nearly black',dark)):
         for x,y in r:print(f'{name}: frames {x} to {y} ({clock(x/fps)} to {clock(y/fps)})')
-    print(f'now look at {look} sheets look_*.jpg, at cuts_*.jpg (two frames before and after each change) and overview_*.jpg in {o.out}, then write views.json')
+    print(f'now look at {look} sheets look_*.jpg, at cuts_*.jpg (two frames before and after each change), fast_*.jpg (light that turns over fast) and overview_*.jpg in {o.out}, then write views.json')
 
 # limits in beats (travel_share: part of the journey), set after comparing two approved films with one that was sent back; change them in views.json under "limits"
 LIM=dict(flight=3,flight_empty=2,travel_share=.20,front=2,place=4,passing=1.5)
@@ -97,6 +107,11 @@ def verdict():
         if v.get('caption') and v['caption']!=v.get('place'):say(v['from'],f"the name {v['caption']} stands over {v.get('place') or 'a flight'}")
         if v['kind']=='place' and v.get('faults'):say(v['from'],f"{v['place']}: {v['faults']}")
         elif v.get('faults'):say(v['from'],v['faults'])
+    for key,what in(('caption','name on the screen'),('ground_name','name on the ground')):
+        have={v.get('place') for v in V if v.get(key)}
+        if not have:print(f'no view has "{key}": write down where a {what} is seen, or it is not checked');continue
+        for p in seen:
+            if p in J['promised'] and p not in have:say(V[seen[p][0]]['from'],f'{p}: no {what}, although other places have one')
     first=min(V[i[0]]['from'] for i in seen.values());end=max(V[i[-1]]['to'] for i in seen.values());fl=0;run=None;R=[]
     for v in V:
         if v['kind']=='flight' and first<v['from']<end:
@@ -113,6 +128,9 @@ def verdict():
         ed=[v['from'] for v in V]
         for j in N['jumps']:
             if min(abs(j/N['fps']-e) for e in ed)>.09:say(j/N['fps'],f'sudden change at frame {j} that is not a planned cut')
+        for x,y in N.get('fast',[]):
+            x/=N['fps'];y/=N['fps']
+            if not any(v.get('fast') for v in V if v['from']<y and v['to']>x):say(x,f'light or colour of the whole picture turns over between {clock(x)} and {clock(y)} without a cut: a flash? If it is planned, write the reason as "fast" in that view')
         for x,y in N['still']:
             if x/N['fps']<V[-1]['from']:say(x/N['fps'],f'the picture stands still, frames {x} to {y}')
         if abs(V[-1]['to']-N['frames']/N['fps'])>.1:say(V[-1]['to'],'the end of the film was not looked at')

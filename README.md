@@ -12,7 +12,7 @@
 - **Two complete examples** from Bihar, India: ten monuments (105 seconds), and seven famous foods and crafts with people at work (89 seconds). Each has a version under a minute.
 - **Its own symbol for every place** in the opening, with a guide to what the law allows.
 - **An accuracy check** for monuments and background: real photos and measurements, and what cannot look real is left out.
-- **A frame-by-frame film check:** a checklist for every monument, and a program that measures each frame and lists long travel, missing fronts, unfinished buildings and places shown twice. It works on any film file.
+- **A frame-by-frame film check:** a checklist for every monument, and a program that measures each frame and lists long travel, missing fronts, unfinished buildings, places shown twice, missing names and flashes of light. It works on any film file.
 - **A starter for a new region:** Goa, with stand-in towers where your monuments will go.
 - **The camera rules** of the original titles, measured shot by shot, and a list of mistakes already made so you do not have to.
 

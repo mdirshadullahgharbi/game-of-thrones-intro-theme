@@ -27,12 +27,12 @@ Copy this table for every place and fill in the last column. "Yes" needs a frame
 | 9 | Not visible as finished before it starts to rise | appears early | |
 | **Camera** | | | |
 | 10 | The front, the side people know from photos, is seen finished for at least 2 beats | front never shown | |
-| 11 | In that view it fills one third to four fifths of the picture height, is whole, and nothing stands before it: no house, tree, caption or black bar | hidden or cut off | |
+| 11 | In that view it fills one third to four fifths of the picture height, is whole, and nothing stands before it: no house, tree, caption or black bar. Look at the lower corners and the foot of the building too, not only at its middle | hidden or cut off | |
 | 12 | A close or inside view comes in addition to the front, never in place of it | only a courtyard or roof | |
 | **Around it** | | | |
 | 13 | Light fits the hour; front not in black shadow; no jump of light or shadow at a cut | wrong or dark | |
 | 14 | Ground, houses, water, trees and vehicles as in `accuracy.md`; no empty plain, no strange patch in the sky | foreign element | |
-| 15 | Name correct in both scripts, lies at this place, starts on arrival, ends before the next place | name over the wrong place | |
+| 15 | Name correct in both scripts, lies at this place, starts on arrival, ends before the next place. As many names as places: count them | name missing or over the wrong place | |
 
 Two places close together, such as a monument and the church beside it: finish the first with its front, then go to the second. Or show the second in passing on the way out. Never build one, cut to the other, and come back for the finish.
 
@@ -41,7 +41,7 @@ Needs `pip install opencv-python-headless numpy`. Works on any film file, also f
 ```
 python film-check/film_check.py sheets film.mp4 --out check
 ```
-It measures **every** frame: sudden changes, a picture that stands still, black. Then it writes sheets with one picture for every 4 frames (`--every 1` for all of them), and the frames around every cut.
+It measures **every** frame: sudden changes, light or colour that turns over within a quarter of a second, a picture that stands still, black. Then it writes sheets with one picture for every 4 frames (`--every 1` for all of them), and closer sheets for every cut (`cuts_*.jpg`) and every fast change of light (`fast_*.jpg`). Sheets alone are not enough: in one film a grey flash of a quarter of a second at the change from night to map was overlooked on them, and the measurement found it at once.
 
 1. **Look at every sheet**, not at a selection. Write down view by view what is seen, in `views.json`. Do not copy the times from the plan: the plan is what has to be checked.
 2. For each view ask: which place is this? Would somebody who lives there name it from this picture? Is it finished? Is this the front?
@@ -62,10 +62,10 @@ The program cannot see whether a front is a front or a dome is missing. It count
  "views": [
   {"from": 0,     "to": 6.7,   "kind": "opening"},
   {"from": 6.7,   "to": 12.9,  "kind": "map"},
-  {"from": 12.9,  "to": 16.4,  "kind": "place", "place": "Red Fort", "front": true, "complete": false, "caption": "Red Fort"},
+  {"from": 12.9,  "to": 16.4,  "kind": "place", "place": "Red Fort", "front": true, "complete": false, "caption": "Red Fort", "ground_name": true},
   {"from": 16.4,  "to": 20.7,  "kind": "place", "place": "Red Fort", "front": true, "complete": true},
   {"from": 20.7,  "to": 21.3,  "kind": "flight"},
-  {"from": 21.3,  "to": 29.2,  "kind": "place", "place": "Jama Masjid", "front": true, "complete": true},
+  {"from": 21.3,  "to": 29.2,  "kind": "place", "place": "Jama Masjid", "front": true, "complete": true, "caption": "Jama Masjid", "ground_name": true},
   {"from": 29.2,  "to": 31.0,  "kind": "flight", "sees": "Hanuman statue"},
   {"from": 31.0,  "to": 34.0,  "kind": "title"}]}
 ```
@@ -73,6 +73,8 @@ The program cannot see whether a front is a front or a dome is missing. It count
 - `promised`: every place agreed with the person, in their words. `passing`: places agreed as a short look on the way; write them as lines of kind `place`, or name them in `sees` of a flight.
 - `front`: true only if the known side is seen. `complete`: true only if no part is still missing.
 - A flight starts when the last place is smaller than about a third of the picture height, and ends when the next one or its name appears. `sees`: what can be recognised on the way; leave it out for roofs, fields, water or blur.
+- `caption`: the name read on the screen. `ground_name`: true where the name lies on the map. If one place has such a name, every place needs it.
+- `fast`: the reason, in words, if the light or colour turns over fast and that is right, such as a dive into a tunnel. Without a reason it is listed as a flash.
 - `faults`: anything else that is wrong in this view, in words. It is listed as a fault.
 
 ### Limits
@@ -90,10 +92,13 @@ Our own measurements by eye on three films, December 2026: a guide, not a law. O
 ## C. What goes wrong, and the repair
 | Seen | Usual cause | Repair |
 |---|---|---|
-| Long travel over roofs or water | real distances at true scale, camera low | climb high at once so that the river or coast shows the way, cross fast up there, drop onto the next place. Distance on the map may give way; the places may not. Or reorder the places |
-| Front never shown | camera views chosen around a courtyard, or the model turned | set the front view first, then add others |
+| Long travel over roofs or water | flight time follows the real distance; no high point on the way | about 2 beats for every flight, 3 at most, whatever the distance. Climb high at once so that the river or coast shows the way, cross fast up there, drop onto the next place. Distance on the map may give way; the places may not. Or reorder the places |
+| Front never shown | the front was only modelled roughly, so the cameras stood in the courtyard | model the known side first and set its view first, then add others. A monument without a finished front does not go in |
 | Place comes back later | a neighbour was cut in while the first was still rising | finish, then move on |
 | Left unfinished | the rise is timed to the whole visit, although the last view shows something else | end the rise 2 beats before the last view of this building ends |
 | Two half places in one visit | time for one was shared by two | drop one, or make one a passing view |
+| Grey flash, white river | the light changes from night to day in a few frames, while haze or a mirrored sun is still switched on | give the change at least 0.7 s, take haze and mirrors down first, look at `fast_*.jpg` |
+| Houses before the monument | only the line to its middle was tested | test the lines to its foot and lower corners in every close view |
+| Name missing at one place | left out of the table of names | count names against places |
 | Promised place missing | the plan changed, the list did not | read the agreed list aloud against the sheets |
 | Short film with holes | cut from the long film without a second check | run part B on the short file too |

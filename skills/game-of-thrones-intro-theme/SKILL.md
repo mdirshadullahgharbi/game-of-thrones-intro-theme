@@ -52,7 +52,7 @@ Measured on the original titles (`references/camera-study.md`):
 15. Each place has one visit without a break. It is finished, with its front in full view for at least 2 beats, before the camera leaves. Nothing else is cut in between, and it does not come back. If there is no room, leave out a place.
 
 ## Check before handing over
-- `film_check.py verdict` says PASS for the final file, or the faults left are named: every promised place seen, every front shown, every building finished, no place twice, no long travel.
+- `film_check.py verdict` says PASS for the final file, or the faults left are named: every promised place seen, every front shown, every building finished, no place twice, no long travel, no name missing, no flash.
 - `film.py check` lists only planned cuts.
 - Every name is right in both scripts, checked against an official source or a native speaker.
 - The outline is the official one. Each monument was compared with real photos side by side. Say which parts are assumed.
